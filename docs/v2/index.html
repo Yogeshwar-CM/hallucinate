@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hallucinate · this page is not sure what it is</title>
+<meta name="description" content="hallucinate is one free skill file that makes your coding agent take the least likely route to any task, and it still works. Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI and any API. Hallucination = creativity.">
+<meta property="og:title" content="this landing page is hallucinating">
+<meta property="og:description" content="Scroll down. Then scroll back up. It changed. Hallucination = creativity.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="this landing page is hallucinating">
+<meta name="twitter:description" content="Scroll down. Then scroll back up. It changed. #HallucinationIsCreativity">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌀</text></svg>">
+<style>
+:root{--t:0;--hot:#ff2bd6;--lime:#c6ff00;--blue:#2340ff;--ink:#111;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif;overflow-x:hidden;padding:34px 0 76px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+code{font-family:var(--mono);font-size:.92em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.caret::after{content:"▍";animation:blink 1s steps(1) infinite;color:var(--hot);margin-left:1px}
+
+/* fixed instruments that lie */
+.meter{position:fixed;top:0;left:0;right:0;z-index:50;height:34px;background:#000;color:#fff;font:11px/34px var(--mono);display:flex;gap:10px;padding:0 10px;white-space:nowrap;overflow:hidden}
+.meter .bar{flex:1;align-self:center;height:8px;background:#333;position:relative;min-width:40px}
+.meter .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--lime)}
+.meter.full .bar i{background:var(--hot)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:2px solid #000}
+.dock a{flex:1;text-align:center;text-decoration:none;font:800 15px var(--mono);padding:12px 6px;border:2px solid #000;min-height:48px;display:flex;align-items:center;justify-content:center}
+.dock a.g{background:var(--lime)}
+.dock a.st{background:#000;color:#fff}
+
+/* every section is a different genre and does not agree with the others */
+.s{position:relative;padding:44px 16px;transform:rotate(calc(var(--t) * var(--d,1) * .5deg)) skewX(calc(var(--t) * var(--d,1) * -.4deg))}
+.in{max-width:640px;margin:0 auto}
+.lab{font:700 11px var(--mono);letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+sup a{text-decoration:none;color:var(--blue);font:700 11px var(--mono);padding:0 2px}
+
+/* 0 hero: white, huge, typing and un-typing */
+.hero h1{font:800 clamp(34px,10vw,72px)/1.02 Georgia,serif;margin:0 0 14px;letter-spacing:-1.5px;min-height:3.1em}
+.hero .sub{font-size:clamp(19px,5vw,24px);line-height:1.3;margin:0}
+.eq{margin:26px 0 0;font:900 clamp(28px,9vw,64px)/1 "Arial Black",Impact,sans-serif;letter-spacing:-1px;word-break:break-word}
+.eq .m{color:var(--hot);display:inline-block;min-width:1ch;text-align:center}
+.changed{display:inline-block;font:700 10px var(--mono);background:var(--hot);color:#fff;padding:2px 6px;margin-left:6px;vertical-align:middle;letter-spacing:1px;animation:pop .4s}
+
+/* the only still thing */
+.truth{background:#000;color:#fff;--d:0!important;transform:none!important}
+.truth .card{border:2px solid var(--lime);padding:16px;position:relative}
+.truth .p{position:absolute;top:-11px;left:12px;background:#000;padding:0 8px;font:700 11px var(--mono);color:var(--lime);letter-spacing:1px}
+.truth p{margin:0;font:17px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.truth b{color:var(--lime)}
+
+/* 1 stats: newspaper */
+.stats{background:#f1ecdf;font-family:"Times New Roman",serif;--d:-1}
+.stats h2{font:900 clamp(28px,8vw,48px)/1 "Times New Roman",serif;text-transform:uppercase;margin:0 0 6px;border-bottom:4px double #111;padding-bottom:8px}
+.stat{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid #b9b19c;padding:12px 0}
+.stat .n{font:900 clamp(28px,8vw,40px)/1 "Arial Black",Impact,sans-serif;min-width:5.5ch;font-variant-numeric:tabular-nums}
+.stat .d{font-size:16px}
+
+/* 2 steps, then déjà vu */
+.steps{background:#2340ff;color:#fff;--d:1}
+.steps h2{font:800 clamp(24px,7vw,40px)/1.05 -apple-system,system-ui,sans-serif;margin:0 0 12px}
+.steps ol{margin:0;padding-left:24px;font:18px/1.45 -apple-system,system-ui,sans-serif}
+.steps li{margin:6px 0}
+.dv{margin-top:22px;opacity:.85}
+.dv.b{opacity:.65;transform:rotate(-2deg) scale(.95)}
+.dv.c{opacity:.45;transform:rotate(3deg) scale(.88);filter:blur(.4px)}
+.dv .note{font:italic 13px Georgia,serif;margin-bottom:4px}
+
+/* 3 the page forgets what it is */
+.bramble{background:linear-gradient(160deg,#ffd6f0,#d8f3ff);text-align:center;--d:-1;font-family:"Avenir Next",Avenir,"Helvetica Neue",sans-serif}
+.bramble .logo{font:800 14px "Avenir Next",sans-serif;letter-spacing:6px}
+.bramble h2{font:300 clamp(36px,11vw,70px)/1 "Avenir Next","Helvetica Neue",sans-serif;margin:12px 0;letter-spacing:-2px}
+.bramble .pill{display:inline-block;margin-top:14px;background:#111;color:#fff;border-radius:40px;padding:14px 26px;text-decoration:none;font-weight:700}
+.oops{font:italic 18px Georgia,serif;margin-top:26px;text-align:left}
+
+/* 4 sideways */
+.side{background:#111;color:#eee;--d:1}
+.side h2{font:400 clamp(26px,7.5vw,42px)/1.05 "Courier New",monospace;margin:0 0 4px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 16px;-webkit-overflow-scrolling:touch}
+.ex{flex:0 0 min(84vw,340px);scroll-snap-align:start;background:#fff;color:#111;padding:14px;border-radius:2px}
+.ex .fig{font:700 12px var(--mono);color:var(--hot)}
+.ex .fix{font:italic 13px Georgia,serif;color:#666;margin:2px 0 8px}
+.ex h3{margin:0 0 6px;font:800 20px -apple-system,system-ui,sans-serif}
+.ex pre{background:#111;color:var(--lime);padding:10px;font-size:12px;line-height:1.45;overflow:auto;margin:8px 0;border-radius:2px}
+.ex .ok{font:12.5px/1.5 var(--mono);color:#167a3b}
+.ex .play{display:inline-block;background:var(--lime);color:#111;text-decoration:none;font:800 14px var(--mono);padding:10px 14px;margin-top:6px}
+.hint{font:13px var(--mono);opacity:.6}
+
+/* 5 upside down */
+.flip{background:var(--lime);--d:0}
+.flip .body{transform:rotate(180deg);transition:transform .8s}
+.flip.ok .body{transform:none}
+.flip h2{font:900 clamp(24px,7vw,38px)/1.05 "Arial Black",Impact,sans-serif;margin:0 0 8px}
+.flip ol{margin:0;padding-left:24px}
+.flip li{margin:7px 0}
+.flipbtn{margin-top:16px;background:#000;color:var(--lime);border:0;font:800 15px var(--mono);padding:14px 18px;width:100%;min-height:48px}
+
+/* 6 install: the box can't decide what it is */
+.inst{background:#fff;--d:-1}
+.inst h2{font:800 clamp(26px,7.5vw,44px)/1.05 -apple-system,system-ui,sans-serif;margin:0 0 6px}
+.inst .honest{font:13px var(--mono);color:#555;margin:0 0 12px}
+select{width:100%;font:16px var(--mono);padding:12px 10px;border:2px solid #111;background:#fff;color:#111;border-radius:0;min-height:48px;margin-bottom:12px}
+.box{border:3px solid #111;padding:14px;background:#fffbe6;transition:background .4s}
+.box .pre{font:italic 17px Georgia,serif;margin-bottom:8px;min-height:1.5em}
+.box .cmd{background:#111;color:var(--lime);font:14px/1.55 var(--mono);padding:12px;white-space:pre-wrap;word-break:break-all}
+.box .post{font:italic 15px Georgia,serif;margin-top:8px;white-space:pre-line;min-height:1.4em}
+.copy{display:block;width:100%;margin-top:12px;background:var(--hot);color:#fff;border:0;font:800 17px var(--mono);padding:15px;min-height:52px}
+.where{font:14px -apple-system,system-ui,sans-serif;margin:0 0 6px}
+.after{font-size:15px;margin:10px 0 0}
+
+/* 7 levels, one of which does not exist */
+.lv{background:#0b0b0b;color:#fff;--d:1}
+.lv h2{font:400 clamp(26px,7.5vw,42px)/1.05 Georgia,serif;margin:0 0 10px;font-style:italic}
+.row{display:flex;gap:12px;align-items:baseline;border-top:1px solid #333;padding:12px 0}
+.row code{color:var(--lime);min-width:9.5ch}
+.row.fake{opacity:.55}
+.row.fake code{color:var(--hot);text-decoration:line-through}
+
+/* 8 the true things */
+.phys{background:#fff;--d:0!important;transform:none!important;border-top:6px solid #000;border-bottom:6px solid #000}
+.phys h2{font:800 22px -apple-system,system-ui,sans-serif;margin:0 0 4px}
+.phys .why{font:13px var(--mono);color:#555;margin:0 0 8px}
+.phys ul{margin:0;padding-left:20px;font:16.5px/1.5 -apple-system,system-ui,sans-serif}
+.phys li{margin:8px 0}
+
+/* 9 try */
+.try{background:#ff2bd6;color:#fff;--d:-1}
+.try h2{font:900 clamp(28px,8vw,50px)/1 "Arial Black",Impact,sans-serif;margin:0 0 10px;text-transform:uppercase}
+.try input{width:100%;font:18px var(--mono);border:0;border-bottom:3px solid #fff;background:transparent;color:#fff;padding:10px 2px;border-radius:0}
+.try input::placeholder{color:#ffd1f4}
+.try input:focus{outline:3px solid var(--lime);outline-offset:2px}
+.go{display:block;width:100%;margin-top:12px;background:#000;color:var(--lime);border:0;font:900 17px var(--mono);padding:15px;min-height:52px}
+.out{margin-top:14px;background:#fff;color:#111;padding:14px;min-height:130px;font:clamp(17px,4.6vw,20px)/1.45 Georgia,serif}
+.out .rc{display:block;font:13px/1.5 var(--mono);margin-top:8px;color:#333}
+.share{display:block;width:100%;margin-top:10px;background:transparent;border:2px solid #fff;color:#fff;font:800 15px var(--mono);padding:13px;min-height:48px}
+
+/* 10 citations */
+.refs{background:#f6f6f6;font:14px/1.5 Georgia,serif;--d:1}
+.refs h2{font:700 16px var(--mono);margin:0 0 8px;text-transform:uppercase;letter-spacing:2px}
+.refs ol{padding-left:24px;margin:0}
+.refs li{margin:6px 0}
+.refs li:target{background:#fff36b}
+
+/* 11 the honest receipt */
+.rcpt{background:#e8e8e8;--d:0!important;transform:none!important}
+.paper{background:#fff;max-width:440px;margin:0 auto;padding:18px 14px;font:13.5px/1.55 var(--mono);box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.paper .c{text-align:center}
+.paper hr{border:0;border-top:1px dashed #999;margin:10px 0}
+.paper .x{color:#b1101f}
+.paper .x s{color:#888}
+.paper .ok{color:#167a3b;font-weight:700}
+
+/* 12 the end never ends */
+.end{background:#000;color:#fff;text-align:center;--d:0}
+.end .fin{font:900 clamp(30px,9vw,60px)/1.05 Georgia,serif;min-height:2.2em}
+.end .btns{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:22px auto 0}
+.end .btns a,.end .btns button{display:block;text-decoration:none;font:800 16px var(--mono);padding:15px;border:2px solid #fff;background:transparent;color:#fff;min-height:52px}
+.end .btns a.star{background:var(--lime);color:#111;border-color:var(--lime)}
+.tag{font:700 15px var(--mono);color:var(--hot);margin-top:18px}
+.fine{font-size:12px;color:#999;margin-top:20px;line-height:1.5}
+
+/* tap a word, it becomes a different word */
+.w{cursor:pointer;border-radius:2px;transition:background .3s}
+.w.m{background:var(--lime);color:#111}
+
+@keyframes blink{50%{opacity:0}}
+@keyframes pop{0%{transform:scale(1.6)}100%{transform:scale(1)}}
+
+@media (min-width:700px){
+  .s{padding:70px 24px}
+  .copy,.go,.flipbtn{width:auto;display:inline-block;padding-left:26px;padding-right:26px}
+  .dock{justify-content:center}
+  .dock a{flex:0 0 220px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .s{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="meter" aria-hidden="true"><span id="temp">temperature 0.20</span><span class="bar"><i id="ctx"></i></span><span id="ctxl">context 0%</span></div>
+
+<!-- 0 · hero -->
+<section class="s hero" style="--d:1">
+  <div class="in">
+    <div class="lab shift" data-alts="a landing page|a landing pigeon|a page that landed|a landing page (probably)|you scrolled back up, didn't you">a landing page</div>
+    <h1><span class="sr">Your coding agent always picks the most likely answer.</span><span aria-hidden="true" class="type caret" data-v="Your coding agent always picks the most likely answer.|Your coding agent always picks the most likely ant.|Your coding agent always picks the moist likely answer.|Your answer always picks the most likely coding agent.|Your coding agent is a likely answer.">Your coding agent always picks the most likely answer.</span></h1>
+    <p class="sub soft shift" data-alts="hallucinate makes it pick the least likely one instead. It still works.|hallucinate makes it pick the least likely one instead. It still works. (I checked twice.)|hallucinate makes it pick the least likely one instead. It still works. It always did. You remember.">hallucinate makes it pick the least likely one instead. It still works.<sup><a href="#r1">1</a></sup></p>
+    <div class="eq" aria-label="Hallucination equals creativity">HALLUCINATION <span class="m" id="eqm">=</span> <span id="eqw">CREATIVITY</span></div>
+  </div>
+</section>
+
+<!-- the only still thing on the page -->
+<section class="s truth">
+  <div class="in">
+    <div class="card">
+      <span class="p">GROUND TRUTH · the only part that doesn't change</span>
+      <p><b>/hallucinate</b> is one free skill file for your coding agent: Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI or any API. It makes the agent picture the obvious answers, ban them, and take the route nobody would predict. <b>It still finishes the task.</b> Install is one line, <a href="#install" style="color:var(--lime)">down there</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1 · statistics -->
+<section class="s stats">
+  <div class="in">
+    <div class="lab">The Daily Token · late edition</div>
+    <h2 class="shift" data-alts="Studies show|Studies show (again)|Studies showed|Studies are showing, right now, live">Studies show<sup><a href="#r2">2</a></sup></h2>
+    <div class="stat"><span class="n" data-count="4118302">0</span><span class="d soft">identical AI-generated landing pages with a gradient and three cards<sup><a href="#r3">3</a></sup></span></div>
+    <div class="stat"><span class="n" id="bananas">1</span><span class="d soft">things this counter can count correctly</span></div>
+    <div class="stat"><span class="n">0.0001%</span><span class="d soft">the probability of the token the skill picks instead<sup><a href="#r4">4</a></sup></span></div>
+    <div class="stat"><span class="n">100%</span><span class="d soft">of runs still have to work. that one's real.</span></div>
+  </div>
+</section>
+
+<!-- 2 · how it works, and how it works, and how it works -->
+<section class="s steps">
+  <div class="in">
+    <div class="lab">How it works</div>
+    <h2>Four steps. Probably.</h2>
+    <ol class="soft">
+      <li>You give your agent a task.</li>
+      <li>It pictures the four most obvious ways to do it.</li>
+      <li>It bans all four and takes the one nobody would predict.</li>
+      <li>It still ships, then leaves a one-line receipt.</li>
+    </ol>
+    <div class="dv b" aria-hidden="true">
+      <div class="note">(you have read this before)</div>
+      <ol><li>You give your agent a tusk.</li><li>It pictures the four most obvious ducks.</li><li>It bans all four and takes the one nobody would predict.</li><li>It still ships, then leaves a one-line recipe.</li></ol>
+    </div>
+    <div class="dv c" aria-hidden="true">
+      <div class="note">(you have read this before before)</div>
+      <ol><li>Your agent gives you a task.</li><li>You picture four obvious ways to do it.</li><li>The ducks ban you.</li><li>It still ships.</li></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · the page forgets what it is -->
+<section class="s bramble">
+  <div class="in">
+    <div class="logo">BRAMBLE™</div>
+    <h2>Oat milk for your router.</h2>
+    <p>Creamier packets. Zero latency guilt. Now in vanilla.</p>
+    <a class="pill" href="#install">Pre-order</a>
+    <p class="oops">…wait. that isn't this page. what was I saying. agents? agents. right. the pre-order button takes you to the install, which is the right place anyway.</p>
+  </div>
+</section>
+
+<!-- 4 · sideways -->
+<section class="s side" id="proof">
+  <div class="in">
+    <div class="lab">real runs · they all work</div>
+    <h2>The exhibits scroll sideways now</h2>
+    <p class="hint">swipe →</p>
+    <div class="track">
+      <div class="ex">
+        <div class="fig">Fig. 1: a horse</div>
+        <div class="fix">(it's a palindrome checker)</div>
+        <h3>⚖️ The Mirror Court</h3>
+        <div class="hint" style="color:#666;opacity:1">asked: check if a word is a palindrome</div>
+<pre>def is_palindrome(defendant: str) -> bool:
+    testimony = [c.lower() for c in defendant
+                 if c.isalnum()]
+    prosecution, defense = 0, len(testimony)-1
+    while prosecution &lt; defense:
+        if testimony[prosecution] != testimony[defense]:
+            return False  # OBJECTION. Mistrial.
+        prosecution += 1
+        defense -= 1
+    return True  # the jury (one pigeon) agrees</pre>
+        <div class="ok">✅ 6 of 6 tests pass · <a href="https://github.com/Yogeshwar-CM/hallucinate/blob/main/examples/mirror_court.py">source</a></div>
+      </div>
+      <div class="ex">
+        <div class="fig">Fig. 2: the Eiffel Tower</div>
+        <div class="fix">(it's a countdown timer)</div>
+        <h3>🦥 Sloth Crossing</h3>
+        <p>A sloth crosses the road while a nature documentary narrator commentates. When he reaches the tree, time's up. Pause is "Sloth naps".</p>
+        <a class="play" href="../demo/sloth-timer.html">▶ play it</a>
+        <div class="ok" style="margin-top:8px">✅ start, pause, reset, chime at zero</div>
+      </div>
+      <div class="ex">
+        <div class="fig">Fig. 3: soup</div>
+        <div class="fix">(it's a todo app)</div>
+        <h3>🪦 Graveyard.app</h3>
+        <p>Tasks are tombstones. Finishing one buries it. Undo is <b>Necromancy</b> and costs a candle. Overdue tasks rise as ghosts.</p>
+        <div class="ok">commit: feat: the dead now rest (CRUD complete)</div>
+      </div>
+      <div class="ex">
+        <div class="fig">Fig. 4: Fig. 4</div>
+        <div class="fix">(it's a sort function)</div>
+        <h3>🤼 Royal Rumble Sort</h3>
+        <p>Every element enters a bracket with play-by-play in the comments. Losers fight back through the merge pit. The champion becomes index 0.</p>
+        <div class="ok">✅ correct, O(n log n)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · upside down -->
+<section class="s flip" id="flip">
+  <div class="in">
+    <div class="body">
+      <h2>The Rot Laws</h2>
+      <ol>
+        <li><b>Argmin, not argmax.</b> The most likely path is banned. So are the next three.</li>
+        <li><b>You steer, it drives.</b> You name the goal. The route is the agent's call. No menus.</li>
+        <li><b>Still ship.</b> Improbable never means broken.</li>
+        <li><b>Collide worlds.</b> Build the task inside a world it has no business in.</li>
+        <li><b>Commit to the bit.</b> Names, commits, errors and copy stay in character.</li>
+        <li><b>Escalate.</b> Every follow-up gets weirder.</li>
+        <li><b>Explain nothing.</b> Do it, leave a one-line receipt.</li>
+      </ol>
+    </div>
+    <button class="flipbtn" id="flipbtn">this section loaded upside down. fix it</button>
+  </div>
+</section>
+
+<!-- 6 · install -->
+<section class="s inst" id="install">
+  <div class="in">
+    <div class="lab">install</div>
+    <h2>Get it in 10 seconds</h2>
+    <p class="honest">this box keeps changing what it is. the command inside never changes, and the button always copies the real one.</p>
+    <select id="agent" aria-label="Your coding agent">
+      <option value="cc">Claude Code</option>
+      <option value="codex">Codex CLI</option>
+      <option value="cursor">Cursor</option>
+      <option value="copilot">GitHub Copilot</option>
+      <option value="opencode">OpenCode</option>
+      <option value="gemini">Gemini CLI</option>
+      <option value="skills">Any agent with a skills folder</option>
+      <option value="api">OpenRouter / any API / any chat</option>
+    </select>
+    <p class="where" id="where"></p>
+    <div class="box" id="box">
+      <div class="pre" id="pre" aria-hidden="true"></div>
+      <div class="cmd" id="cmd"></div>
+      <div class="post" id="post" aria-hidden="true"></div>
+    </div>
+    <button class="copy" id="copy">COPY</button>
+    <p class="after" id="after"></p>
+  </div>
+</section>
+
+<!-- 7 · levels -->
+<section class="s lv">
+  <div class="in">
+    <div class="lab">how hard</div>
+    <h2>Levels</h2>
+    <div class="row"><code>/hallucinate 1</code><span>sus: normal result, cursed code inside</span></div>
+    <div class="row"><code>/hallucinate 2</code><span>unhinged: result and code both leave the planet</span></div>
+    <div class="row"><code>/hallucinate 3</code><span>full rot, the default: lore, a cinematic universe, and it still ships</span></div>
+    <div class="row"><code>/hallucinate off</code><span>back to argmax. boring. safe.</span></div>
+    <div class="row fake"><code>/hallucinate 7</code><span>this one doesn't exist. I made it up just now. it felt right.</span></div>
+    <p style="font-size:15px;margin-top:14px;opacity:.8">No slash commands? Type <code style="color:var(--lime)">hallucinate 3: build me a weather app</code>.</p>
+  </div>
+</section>
+
+<!-- 8 · physics -->
+<section class="s phys">
+  <div class="in">
+    <h2>Things that are actually true</h2>
+    <p class="why">even a dream has physics. this section is not allowed to hallucinate.</p>
+    <ul>
+      <li><b>The goal is sacred. The method is not.</b> "Must pass these tests" or "keep this API" is always respected.</li>
+      <li><b>It invents worlds, never facts.</b> No fake libraries, stats or sources passed off as real. (The ones on this page are jokes, and labeled.)</li>
+      <li><b>Chaos stays in the output, not on your machine.</b> No destructive commands, no secrets, no surprise installs or deploys. Your agent's own safety rules don't change.</li>
+      <li><b>Real questions get real answers.</b> Then it goes back to the bit.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 · try -->
+<section class="s try" id="try">
+  <div class="in">
+    <div class="lab" style="opacity:.85">try it</div>
+    <h2>Give it a task</h2>
+    <input type="text" id="task" value="a login page" maxlength="80" aria-label="Your task" enterkeyhint="go">
+    <button class="go" id="go">HALLUCINATE IT</button>
+    <div class="out" id="out" aria-live="polite">The obvious answer is already banned. Press the button.</div>
+    <button class="share" id="share">post this on X</button>
+    <p style="font-size:13px;margin:10px 0 0;opacity:.9">A small taste that runs in your browser. The real skill inside your agent goes much further.</p>
+  </div>
+</section>
+
+<!-- 10 · citations -->
+<section class="s refs" id="refs">
+  <div class="in">
+    <h2>References</h2>
+    <ol>
+      <li id="r1">Sources: trust me. I checked twice, once in a dream.</li>
+      <li id="r2">Institute of Things That Happened (2031). <i>Most Studies Show Something.</i> Vol. ∞.</li>
+      <li id="r3">Counted by hand by one intern over a long weekend. He is fine now.</li>
+      <li id="r4">Smith, Smith &amp; Smith (2025). <i>Tokens Are Birds.</i> Journal of Ornithological Computing, 3(🦆).</li>
+      <li id="r5">This footnote isn't referenced anywhere. It just wanted to be here.</li>
+      <li id="r6">The only real source on this page: <a href="https://github.com/Yogeshwar-CM/hallucinate">github.com/Yogeshwar-CM/hallucinate</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 11 · honest receipt -->
+<section class="s rcpt" id="receipt">
+  <div class="in">
+    <div class="paper">
+      <div class="c">HOW THIS PAGE WAS MADE<br>/hallucinate 3 · this part is true</div>
+      <hr>
+      <div>1 · picture the obvious landing pages, ban them:</div>
+      <div class="x">✗ <s>dark SaaS hero, gradient, 3 feature cards</s></div>
+      <div class="x">✗ <s>fake terminal typing itself out</s></div>
+      <div class="x">✗ <s>neon glitch zine</s> (version 1, shipped, rejected)</div>
+      <div class="x">✗ <s>government permit form</s> (version 2, live at <a href="../">the old link</a>. "just a different concept.")</div>
+      <div class="x">✗ <s>a funeral for argmax</s> (version 3, written, deleted before you saw it. same problem: a costume, not a hallucination.)</div>
+      <hr>
+      <div>2 · the fix: no theme at all. a theme is the most likely way to be weird.</div>
+      <div>3 · the page behaves like a model losing the plot: it retypes its own headline, rewrites itself when you scroll back up, forgets it's a landing page and sells oat milk, repeats itself wrong, cites fake papers, prints a section upside down, and the install box can't decide what it is.</div>
+      <hr>
+      <div class="ok">🌀 argmin route: the page doesn't have a concept. it has a fever.</div>
+      <div class="ok">✅ still ships: install copies the real command, demo plays, star works, readable on a phone</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · end -->
+<section class="s end" id="end">
+  <div class="in">
+    <div class="fin"><span class="sr">In conclusion, hallucination is creativity.</span><span aria-hidden="true" class="type caret" data-v="In conclusion, hallucination is creativity.|In conclusion, hallucination is a pigeon.|In conclusion, hallucination is creativity. Probably.|In conclusion, conclusion is hallucination.|In conclusion, hallucination is creativity.">In conclusion, hallucination is creativity.</span></div>
+    <div class="btns">
+      <a class="star" href="https://github.com/Yogeshwar-CM/hallucinate">★ star it on GitHub</a>
+      <button id="share2">post on X: "this landing page is hallucinating"</button>
+      <a href="#install">get it (10 sec)</a>
+    </div>
+    <div class="tag">#HallucinationIsCreativity</div>
+    <p class="fine">Tap any sentence in the white parts of this page and a word changes. Scroll back up: the page doesn't remember what it said. A joke wrapped around a real, free, MIT-licensed skill, built with the skill itself. For side projects and chaos, not your production database.</p>
+  </div>
+</section>
+
+<nav class="dock" aria-label="Quick links"><a class="g" href="#install" id="dg">get it</a><a class="st" href="https://github.com/Yogeshwar-CM/hallucinate" id="ds">★ star</a></nav>
+
+<script>
+(function(){
+  var REPO = "https://github.com/Yogeshwar-CM/hallucinate";
+  var RAW = "https://raw.githubusercontent.com/Yogeshwar-CM/hallucinate/main/";
+  var $ = function(id){ return document.getElementById(id); };
+  var pick = function(x){ return x[Math.floor(Math.random()*x.length)]; };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- the parts that must work ---------- */
+  var installs = {
+    cc:      {where:"Paste these two lines into Claude Code:", cmd:"/plugin marketplace add Yogeshwar-CM/hallucinate\n/plugin install hallucinate@hallucinate", after:"Then type <code>/hallucinate make me a todo app</code>."},
+    codex:   {where:"Run this in your terminal:", cmd:"git clone "+REPO+" && mkdir -p ~/.codex/skills && cp -r hallucinate/skills/hallucinate ~/.codex/skills/", after:"Or drop <code>AGENTS.md</code> into your project root."},
+    cursor:  {where:"Run this in your project folder:", cmd:"mkdir -p .cursor/rules && curl -sL "+RAW+"adapters/cursor/hallucinate.mdc -o .cursor/rules/hallucinate.mdc", after:"Then ask Cursor to <code>hallucinate</code> anything."},
+    copilot: {where:"Run this in your project folder:", cmd:"mkdir -p .github && curl -sL "+RAW+"adapters/copilot/copilot-instructions.md -o .github/copilot-instructions.md", after:"Copilot reads it as repo instructions."},
+    opencode:{where:"Run this in your project folder:", cmd:"curl -sL "+RAW+"AGENTS.md -o AGENTS.md", after:"OpenCode reads AGENTS.md automatically."},
+    gemini:  {where:"Run this in your project folder:", cmd:"curl -sL "+RAW+"AGENTS.md -o GEMINI.md", after:"Gemini CLI reads GEMINI.md automatically."},
+    skills:  {where:"Run this in your terminal:", cmd:"git clone "+REPO+" && mkdir -p ~/.claude/skills && cp -r hallucinate/skills/hallucinate ~/.claude/skills/", after:"Swap <code>~/.claude/skills</code> for your agent's skills folder."},
+    api:     {where:"Use this file as your system prompt:", cmd:RAW+"prompts/system-prompt.md", after:"Works with any model and any chat."}
+  };
+  var current = installs.cc;
+  function setAgent(k){ current = installs[k] || installs.cc; $("where").textContent = current.where; $("cmd").textContent = current.cmd; $("after").innerHTML = current.after; }
+  $("agent").addEventListener("change", function(){ setAgent(this.value); });
+  setAgent("cc");
+
+  var copyLabels = ["COPY","COPY (real)","CPOY","copy ↗","photocopy","COPY"], ci = 0, copying = false;
+  $("copy").addEventListener("click", function(){
+    var btn = this, t = current.cmd; copying = true;
+    var done = function(){ btn.textContent = "COPIED. the real one."; setTimeout(function(){ copying = false; btn.textContent = "COPY"; }, 1600); };
+    var fb = function(){ var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ copying = false; } document.body.removeChild(ta); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
+  });
+
+  /* the install box can't decide what genre it is */
+  var genres = [
+    ["A recipe. Serves one agent. Ingredients:", "Stir. Bake until weird.", "#fffbe6"],
+    ["a haiku:", "the obvious dies\nthe least likely token wakes\nit still compiles", "#eef6ff"],
+    ["BREAKING: local developer types the following", "more at eleven.", "#fff0f0"],
+    ["Rx · take the following once:", "side effects may include lore.", "#f1fff0"],
+    ["THE COURT ORDERS:", "so ruled. (by a pigeon)", "#f6f0ff"],
+    ["Plain version, in case you're in a hurry:", "", "#ffffff"]
+  ], gi = 0;
+  function genre(){ var g = genres[gi % genres.length]; $("pre").textContent = g[0]; $("post").textContent = g[1]; $("box").style.background = g[2]; gi++; }
+  genre();
+
+  /* try it: streams like a model, then second-guesses itself */
+  var worlds = ["a medieval tax audit","a deep-sea fish documentary","a mall food court at 3 AM","pigeon parliament","a cooking show where everything is on fire","a wrestling pay-per-view","a haunted dollhouse","an airport lost-and-found","a courtroom drama","a 1998 dial-up modem","a K-pop audition","a museum heist","a submarine running out of snacks","a speedrun of the DMV","an intergalactic group chat","a cult that worships semicolons"];
+  var mechs = ["every action costs one candle","the UI only speaks in weather forecasts","errors arrive as breaking news","progress is measured in pigeons","undo is called Necromancy","the backend is a tiny bureaucracy","every click unlocks a chapter of lore","the user is the final boss","each button has a tragic backstory","success triggers patch notes","the console log is a diary","the loading bar is a slow-motion horse race"];
+  var ships = ["it still validates every input","all the CRUD still works","it still passes your tests","it still fits in one file","state still persists","it still handles the edge cases","it still works with a keyboard"];
+  var last = "", runId = 0;
+  function streamInto(el, text, speed, cb, id){
+    if (reduce){ el.textContent += text; return cb && cb(); }
+    var i = 0;
+    (function step(){ if (id !== runId) return; el.textContent += text.charAt(i++); if (i < text.length) setTimeout(step, speed); else if (cb) cb(); })();
+  }
+  function backspace(el, n, cb, id){
+    if (reduce){ el.textContent = el.textContent.slice(0, -n); return cb(); }
+    (function step(){ if (id !== runId) return; if (n-- > 0){ el.textContent = el.textContent.slice(0,-1); setTimeout(step, 14); } else cb(); })();
+  }
+  function go(){
+    var id = ++runId;
+    var task = ($("task").value || "a login page").trim().slice(0,80);
+    var w1 = pick(worlds), w2 = pick(worlds.filter(function(x){ return x !== w1; })), m = pick(mechs), s = pick(ships);
+    last = task+" as "+w2+", where "+m;
+    var out = $("out"); out.textContent = "";
+    var line = document.createElement("span"); out.appendChild(line);
+    var first = "Most likely answer: a normal "+task+". Banned. Instead, "+task+" built as "+w1;
+    streamInto(line, first, 22, function(){
+      setTimeout(function(){
+        if (id !== runId) return;
+        backspace(line, w1.length, function(){
+          streamInto(line, w2+", where "+m+".", 22, function(){
+            var r1 = document.createElement("span"); r1.className="rc"; r1.textContent = "🌀 argmin route: "+task+" × "+w2+" (I changed my mind halfway. that's allowed.)";
+            var r2 = document.createElement("span"); r2.className="rc"; r2.textContent = "✅ still ships: "+s;
+            out.appendChild(r1); out.appendChild(r2);
+          }, id);
+        }, id);
+      }, reduce ? 0 : 500);
+    }, id);
+  }
+  $("go").addEventListener("click", go);
+  $("task").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); go(); } });
+  function share(text){ window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(location.href.split("#")[0]), "_blank", "noopener"); }
+  $("share").addEventListener("click", function(){ share((last ? "my agent just built "+last+".\n\n" : "this landing page is hallucinating.\n\n")+"hallucination = creativity #HallucinationIsCreativity"); });
+  $("share2").addEventListener("click", function(){ share("this landing page is hallucinating. scroll down, then scroll back up.\n\nhallucination = creativity #HallucinationIsCreativity"); });
+
+  $("flipbtn").addEventListener("click", function(){
+    var f = $("flip"); f.classList.toggle("ok");
+    this.textContent = f.classList.contains("ok") ? "fixed. (it will be wrong again tomorrow)" : "this section loaded upside down. fix it";
+  });
+
+  /* ---------- the hallucinating ---------- */
+
+  /* headlines that type, then confidently rewrite themselves */
+  function typer(el){
+    var vs = el.getAttribute("data-v").split("|"), i = 0, busy = false, visible = false;
+    function common(a,b){ var n = 0; while (n < a.length && n < b.length && a[n] === b[n]) n++; return n; }
+    function next(){
+      if (!visible){ busy = false; return; }
+      busy = true;
+      var cur = el.textContent, nx = vs[(i+1) % vs.length], keep = common(cur, nx);
+      (function del(){ if (el.textContent.length > keep){ el.textContent = el.textContent.slice(0,-1); setTimeout(del, 28); } else add(); })();
+      function add(){ var t = el.textContent; if (t.length < nx.length){ el.textContent = nx.slice(0, t.length+1); setTimeout(add, 46); } else { i = (i+1) % vs.length; setTimeout(next, i === 0 ? 3600 : 2100); } }
+    }
+    if (reduce) return;
+    new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible && !busy) setTimeout(next, 1800); }).observe(el);
+  }
+  document.querySelectorAll(".type").forEach(typer);
+
+  /* the equals sign is unsure */
+  var eqs = ["=","≈","≠","is","=","was","🦆","="], ews = ["CREATIVITY","CREATIVITY","CREATURE","CREATIVTY","CREATIVITY","CRAYONS","CREATIVITY"];
+  if (!reduce) setInterval(function(){ $("eqm").textContent = pick(eqs); $("eqw").textContent = Math.random() < .7 ? "CREATIVITY" : pick(ews); }, 1400);
+
+  /* install box changes genre; copy button can't spell */
+  if (!reduce){
+    setInterval(genre, 3800);
+    setInterval(function(){ if (!copying){ ci = (ci+1) % copyLabels.length; $("copy").textContent = copyLabels[ci]; } }, 2300);
+  }
+
+  /* the dock lies about itself but the links never change */
+  var dg = ["get it","get it","install","acquire","get it (real)","obtain the file"], ds = ["★ star","★ star","★ stare","★ start","★ star (real)"];
+  if (!reduce) setInterval(function(){ $("dg").textContent = pick(dg); $("ds").textContent = pick(ds); }, 2600);
+
+  /* a counter that can't count */
+  var bn = 1, seq = ["1","2","3","7","banana","9","9","11","—","1"];
+  if (!reduce) setInterval(function(){ $("bananas").textContent = seq[bn++ % seq.length]; }, 900);
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var target = +el.getAttribute("data-count");
+    function fmt(n){ return n.toLocaleString("en-US"); }
+    if (reduce){ el.textContent = fmt(target); return; }
+    var done = false;
+    new IntersectionObserver(function(es){ if (!es[0].isIntersecting || done) return; done = true;
+      var t0 = performance.now();
+      (function f(t){ var p = Math.min(1,(t-t0)/1400); el.textContent = fmt(Math.floor(target*p)); if (p < 1) requestAnimationFrame(f); else setTimeout(function(){ el.textContent = fmt(target+1); }, 700); })(t0);
+    }).observe(el);
+  });
+
+  /* scroll down: temperature rises, the context window fills */
+  var root = document.documentElement;
+  function onScroll(){
+    var max = Math.max(1, document.body.scrollHeight - innerHeight), f = Math.min(1, scrollY / max);
+    var T = (0.2 + f*2.3).toFixed(2);
+    $("temp").textContent = "temperature "+T+(f > .5 ? " (too high)" : "");
+    $("ctx").style.width = Math.round(f*100)+"%";
+    $("ctxl").textContent = f > .92 ? "context full · forgetting the top" : "context "+Math.round(f*100)+"%";
+    document.querySelector(".meter").classList.toggle("full", f > .92);
+    if (!reduce) root.style.setProperty("--t", (f*f*2.2).toFixed(3));
+  }
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* scroll back up: it doesn't remember what it said */
+  document.querySelectorAll(".shift").forEach(function(el){
+    var alts = el.getAttribute("data-alts").split("|"), k = 0, wasAbove = false;
+    var sup = el.querySelector("sup"); var supHTML = sup ? sup.outerHTML : "";
+    new IntersectionObserver(function(es){
+      var e = es[0];
+      if (!e.isIntersecting && e.boundingClientRect.top < 0){ wasAbove = true; return; }
+      if (e.isIntersecting && wasAbove){
+        wasAbove = false; k = (k+1) % alts.length; if (k === 0) k = 1;
+        el.innerHTML = "";
+        el.appendChild(document.createTextNode(alts[k]));
+        if (supHTML) el.insertAdjacentHTML("beforeend", supHTML);
+        var b = document.createElement("span"); b.className = "changed"; b.textContent = "this changed while you weren't looking"; el.appendChild(b);
+      }
+    }).observe(el);
+  });
+
+  /* tap a word: it becomes another word */
+  var swaps = ["pigeon","soup","eel","confidently","moist","Tuesday","lore","a horse","banana","vibes","the moon","duck","cathedral","spaghetti","allegedly"];
+  document.querySelectorAll(".soft").forEach(function(p){
+    var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walker.nextNode())) { if (!n.parentNode.closest("sup,a,code")) nodes.push(n); }
+    nodes.forEach(function(t){
+      var frag = document.createDocumentFragment();
+      t.textContent.split(/(\s+)/).forEach(function(part){
+        if (!part.trim()){ frag.appendChild(document.createTextNode(part)); return; }
+        var s = document.createElement("span"); s.className = "w"; s.textContent = part; frag.appendChild(s);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+  });
+  document.addEventListener("click", function(e){
+    var w = e.target.closest(".w"); if (!w) return;
+    var punct = (w.textContent.match(/[.,:;!?)]+$/) || [""])[0];
+    w.textContent = pick(swaps) + punct; w.classList.add("m");
+  });
+})();
+</script>
+</body>
+</html>
