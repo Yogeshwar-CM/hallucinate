@@ -3,518 +3,260 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FORM H-1 · Application for a Permit to Hallucinate</title>
-<meta name="description" content="Hallucination = creativity. hallucinate is one skill that runs your coding agent on argmin: the least likely route to your task, and it still ships. Claude Code, Codex, Copilot, Cursor, OpenCode and more.">
-<meta property="og:title" content="FORM H-1: Application for a Permit to Hallucinate">
-<meta property="og:description" content="Hallucination = creativity. Your agent was trained on argmax. This skill runs it on argmin. This page was built with it.">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HALLUCINATION = CREATIVITY">
-<meta name="twitter:description" content="A landing page that is a government permit form that hallucinates itself apart. Built with the skill it sells.">
-<meta name="theme-color" content="#efe6cf">
+<title>hallucinate · hallucination is creativity</title>
+<meta name="description" content="An open-source skill that makes your coding agent take the least likely route, and still ship. Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini.">
+<meta property="og:title" content="Hallucination is creativity.">
+<meta property="og:description" content="Your agent takes the least likely route to the answer, and still ships. One skill, every agent.">
+<meta property="og:url" content="https://yogeshwar-cm.github.io/hallucinate/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#f7f1df; --paper2:#efe6cf; --ink:#1d1a14; --faint:#6b6454; --rule:#b9ad8f;
-  --red:#c8202f; --blue:#1d3fbf; --green:#167a3b; --hi:#fff36b; --pink:#ff4fd8; --sea:#0d5f73;
-  --serif:"Times New Roman",Times,Georgia,serif;
-  --type:"Courier New",Courier,ui-monospace,monospace;
-  --hand:"Comic Sans MS","Comic Sans","Chalkboard SE","Marker Felt",cursive;
-}
+:root{--bg:#f5f3ee;--ink:#17160f;--mut:#6e6a60;--line:#e2ded4;--card:#fbfaf7;--f:"Newsreader",Georgia,serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#2d2a24;color:var(--ink);font:17px/1.55 var(--serif);overflow-x:hidden}
-a{color:var(--blue)}
-button{font:inherit;color:inherit;cursor:pointer}
-code,.type{font-family:var(--type)}
-
-/* the desk the form lies on */
-.desk{min-height:100vh;padding:14px 10px 60px;background:
-  radial-gradient(circle at 20% 10%,#3a352c 0,transparent 40%),
-  radial-gradient(circle at 80% 70%,#24211c 0,transparent 50%),#2d2a24}
-
-/* the form */
-.form{position:relative;max-width:760px;margin:0 auto;background:var(--paper);
-  box-shadow:0 2px 0 #d8ccad,0 4px 0 #cbbd99,0 20px 50px rgba(0,0,0,.55);
-  padding:22px 16px 30px;border-radius:2px;overflow:hidden}
-.form::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(80,110,200,.10) 31px 32px)}
-/* coffee ring */
-.form::after{content:"";position:absolute;width:170px;height:170px;right:-40px;top:420px;border-radius:50%;
-  border:9px solid rgba(120,70,20,.13);box-shadow:inset 0 0 0 3px rgba(120,70,20,.06);pointer-events:none}
-
-.topline{display:flex;justify-content:space-between;gap:8px;font:12px var(--type);color:var(--faint);border-bottom:2px solid var(--ink);padding-bottom:6px}
-.seal{display:flex;gap:12px;align-items:center;margin:16px 0 6px}
-.seal .disc{flex:0 0 64px;height:64px;border-radius:50%;border:3px double var(--ink);display:grid;place-items:center;font-size:30px;animation:spin 18s linear infinite}
-.seal small{display:block;font:700 11px var(--type);letter-spacing:2px;text-transform:uppercase}
-.seal b{font-size:15px;letter-spacing:.5px;text-transform:uppercase}
-h1{font-size:clamp(28px,7.5vw,50px);line-height:1;margin:10px 0 4px;letter-spacing:-1px;text-transform:uppercase}
-h1 .h{background:var(--hi);padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.formno{font:13px var(--type);color:var(--faint)}
-.notice{border:2px solid var(--ink);padding:10px 12px;margin:16px 0;font-size:15px;background:#fff9e8}
-.notice b{font-family:var(--type);letter-spacing:1px}
-.eq{font:900 clamp(30px,9vw,62px)/1 var(--serif);text-align:center;margin:18px 0 6px;letter-spacing:-1px}
-.eq .x{color:var(--red);font-family:var(--hand);display:inline-block;transform:rotate(-8deg)}
-
-/* sticky note that tells the truth */
-.postit{position:relative;background:#fff36b;font:16px/1.35 var(--hand);padding:14px 14px 12px;margin:20px 4px 8px;
-  transform:rotate(-2.2deg);box-shadow:0 8px 14px rgba(0,0,0,.25)}
-.postit::before{content:"";position:absolute;width:90px;height:22px;left:50%;top:-11px;transform:translateX(-50%) rotate(3deg);background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06)}
-.postit .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-
-.btn{display:inline-block;text-decoration:none;font:700 15px var(--type);padding:12px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.btn.red{background:var(--red);color:#fff;border-color:#7a0f18;box-shadow:3px 3px 0 #7a0f18}
-
-/* sections decay with --r (0 = official, 1 = gone) */
-.sec{--r:0;position:relative;margin:30px 0 0;padding:16px 0 0;border-top:2px solid var(--ink);
-  transform:rotate(calc(var(--r) * var(--tilt,1deg)));}
-.sec h2{display:flex;gap:10px;align-items:baseline;margin:0 0 10px;font:700 15px var(--type);text-transform:uppercase;letter-spacing:1px}
-.sec h2 .n{background:var(--ink);color:var(--paper);padding:2px 7px}
-.sec h2 .t{flex:1}
-.lede{font-size:clamp(19px,4.8vw,24px);line-height:1.3;margin:4px 0 10px}
-.field{display:block;margin:10px 0}
-.field span{display:block;font:12px var(--type);color:var(--faint);text-transform:uppercase;letter-spacing:1px}
-select,input[type=text]{width:100%;font:17px var(--type);background:transparent;border:0;border-bottom:2px dotted var(--ink);padding:8px 2px;color:var(--ink);border-radius:0;appearance:none;-webkit-appearance:none}
-select{background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 8px center/8px 8px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 2px center/8px 8px no-repeat}
-input[type=text]:focus,select:focus{outline:3px solid var(--hi);outline-offset:2px}
-
-.checks{list-style:none;padding:0;margin:8px 0}
-.checks li{display:flex;gap:10px;align-items:flex-start;margin:7px 0}
-.checks .box{flex:0 0 22px;height:22px;border:2px solid var(--ink);display:grid;place-items:center;font:700 18px var(--hand);color:var(--red);line-height:1}
-
-.margin-note{font:15px/1.25 var(--hand);color:var(--red);transform:rotate(-4deg);display:inline-block;margin:6px 0}
-.margin-note.blue{color:var(--blue);transform:rotate(3deg)}
-
-/* clauses */
-ol.clauses{padding:0;margin:8px 0;list-style:none;counter-reset:c}
-ol.clauses li{counter-increment:c;position:relative;padding:8px 0 8px 44px;border-bottom:1px dashed var(--rule)}
-ol.clauses li::before{content:"§" counter(c);position:absolute;left:0;top:8px;font:700 15px var(--type);color:var(--red)}
-ol.clauses li:nth-child(2){transform:translateX(6px) rotate(-.6deg)}
-ol.clauses li:nth-child(4){transform:translateX(-4px) rotate(.8deg)}
-ol.clauses li:nth-child(5){transform:rotate(-1.2deg)}
-ol.clauses li:nth-child(6){transform:translateX(10px) rotate(1.6deg)}
-ol.clauses li:nth-child(7){transform:rotate(-2.4deg) scale(.98)}
-ol.clauses li:nth-child(7) b{font-family:var(--hand)}
-
-/* determination letter */
-.determ{margin-top:12px;border:2px dashed var(--red);padding:14px 14px 52px;background:#fff9e8;min-height:120px;position:relative;font-size:16px}
-.determ .muted{color:var(--faint);font-family:var(--type);font-size:14px}
-.determ .route{font:700 clamp(18px,4.8vw,22px)/1.25 var(--serif);display:block;margin:8px 0}
-.determ .rc{font:13px/1.5 var(--type);display:block}
-.determ .stampin{position:absolute;right:8px;bottom:6px;font:900 20px var(--type);color:var(--green);border:3px solid var(--green);padding:2px 8px;transform:rotate(-12deg);opacity:.85}
-
-/* exhibits: paperclipped cards, one eaten by a pigeon */
-.exhibits{display:grid;gap:18px;margin-top:10px}
-.ex{position:relative;background:#fffdf5;border:1px solid var(--rule);padding:16px 14px 14px;box-shadow:0 6px 12px rgba(0,0,0,.12)}
-.ex:nth-child(1){transform:rotate(-1deg)}
-.ex:nth-child(2){transform:rotate(1.4deg)}
-.ex:nth-child(3){transform:rotate(-.6deg)}
-.ex:nth-child(4){transform:rotate(2deg)}
-.ex .clip{position:absolute;top:-14px;left:18px;width:16px;height:40px;border:3px solid #8b8b8b;border-radius:10px;border-bottom-color:transparent}
-.ex .lbl{font:700 12px var(--type);color:var(--red);letter-spacing:1px}
-.ex h3{margin:2px 0 4px;font-size:21px}
-.ex .ask{font:13px var(--type);color:var(--faint);margin-bottom:8px}
-.ex .obv{font:13px var(--type);text-decoration:line-through;color:var(--faint);margin:0 0 6px}
-.ex pre{background:#1d1a14;color:#f7f1df;padding:10px;overflow:auto;font-size:12.5px;line-height:1.45;margin:8px 0;border-radius:2px}
-.ex .rcpt{font:12.5px/1.5 var(--type);border-top:1px dotted var(--rule);padding-top:6px;margin-top:6px}
-.ex.eaten{-webkit-mask:radial-gradient(circle 46px at 100% 100%,transparent 98%,#000) , radial-gradient(circle 22px at calc(100% - 60px) 100%,transparent 98%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 46px at 100% 100%,transparent 98%,#000) , radial-gradient(circle 22px at calc(100% - 60px) 100%,transparent 98%,#000);mask-composite:intersect}
-.pigeon{font:14px var(--hand);color:var(--blue);text-align:right;margin:-8px 4px 0;transform:rotate(-3deg)}
-
-/* clearance levels: they drift */
-.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.lv{border:2px solid var(--ink);padding:10px;background:#fffdf5;position:relative}
-.lv code{font-size:13px;color:var(--red)}
-.lv b{display:block;font-size:20px;text-transform:uppercase;margin:4px 0 2px}
-.lv span{font-size:14px;color:var(--faint)}
-.lv:nth-child(1){transform:rotate(-2deg)}
-.lv:nth-child(2){transform:rotate(3deg) translateY(10px)}
-.lv:nth-child(3){transform:rotate(-5deg) translateY(4px);background:var(--hi)}
-.lv:nth-child(4){transform:rotate(7deg) translateY(16px);opacity:.75}
-
-/* filing instructions */
-.cmdbox{position:relative;z-index:2;margin-top:10px;background:#1d1a14;color:#f7f1df;padding:14px 12px 12px;font:14px/1.5 var(--type);border-radius:2px}
-.cmdbox pre{margin:0;white-space:pre-wrap;word-break:break-all}
-.cmdbox .copy{display:block;margin-top:12px;width:100%;background:var(--hi);color:var(--ink);border:0;font:700 15px var(--type);padding:12px}
-.after{font-size:15px;margin:8px 0 0}
-
-/* physics: the only part that never melts */
-.physics{--r:0!important;transform:none!important;border:3px double var(--ink);background:#fff;padding:14px;margin-top:34px}
-.physics h2{margin-top:0}
-.physics ul{margin:6px 0 0;padding-left:20px}
-.physics li{margin:6px 0}
-.physics .why{font:14px var(--hand);color:var(--blue)}
-
-/* appendix Z, the receipt */
-.appendix{background:#fff;border:1px solid var(--rule);padding:14px;font:14px/1.5 var(--type);margin-top:12px}
-.appendix .ban{color:var(--red)}
-.appendix .ban s{color:var(--faint)}
-.appendix .ok{color:var(--green);font-weight:700}
-
-/* final stamp */
-.approved{text-align:center;margin:40px 0 10px}
-.big-stamp{display:inline-block;font:900 clamp(40px,13vw,86px)/1 var(--type);color:var(--red);border:7px solid var(--red);padding:6px 16px;transform:rotate(-9deg);
-  mask:radial-gradient(circle at 30% 40%,#000 60%,rgba(0,0,0,.75) 61%);opacity:.9;letter-spacing:2px}
-.finep{font-size:11px;color:var(--faint);margin-top:26px;line-height:1.4}
-.sig{margin:18px 0 0;font:14px var(--type)}
-.sig .line{display:block;border-bottom:1px solid var(--ink);height:30px;font:22px var(--hand);color:var(--blue)}
-
-/* ---- decay stages ---- */
-.sec[data-rot="1"]{--r:.4;--tilt:-1deg}
-.sec[data-rot="2"]{--r:.8;--tilt:1deg}
-.sec[data-rot="3"]{--r:1;--tilt:-1.4deg}
-.sec[data-rot="3"] h2 .t{font-family:var(--hand);text-transform:none;letter-spacing:0}
-.sec[data-rot="4"]{--r:1;--tilt:2deg}
-.sec[data-rot="4"] h2 .t{font-family:var(--hand);text-transform:none;letter-spacing:0;color:var(--blue)}
-.sec[data-rot="4"] h2 .n{background:var(--red)}
-/* stage 5: the form is underwater */
-.sec[data-rot="5"]{--r:1;--tilt:-1deg;background:linear-gradient(180deg,transparent,rgba(13,95,115,.10) 30%,rgba(13,95,115,.22));border-top:2px dashed var(--sea);padding:16px 10px 20px;margin-left:-16px;margin-right:-16px}
-.sec[data-rot="5"] h2 .n{background:var(--sea)}
-.sec[data-rot="5"] h2 .t{font-family:var(--hand);text-transform:none;color:var(--sea)}
-.bubble{position:absolute;border-radius:50%;border:2px solid rgba(13,95,115,.35);pointer-events:none;animation:rise 7s linear infinite}
-.fish{position:absolute;font-size:26px;pointer-events:none;animation:swim 13s linear infinite}
-
-/* tap stamps */
-.tapstamp{position:absolute;z-index:40;pointer-events:none;font:900 18px var(--type);border:3px solid currentColor;padding:2px 8px;white-space:nowrap;opacity:.82;animation:thunk .25s ease-out}
-
-/* reveal wobble */
-.sec.seen{animation:settle .7s ease-out}
-@keyframes settle{0%{transform:rotate(calc(var(--r) * var(--tilt,1deg) - 4deg)) translateY(14px);opacity:.3}100%{transform:rotate(calc(var(--r) * var(--tilt,1deg)));opacity:1}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-260px);opacity:0}}
-@keyframes swim{0%{transform:translateX(-60px) scaleX(-1)}100%{transform:translateX(820px) scaleX(-1)}}
-@keyframes thunk{0%{transform:scale(1.8) rotate(var(--a));opacity:0}100%{transform:scale(1) rotate(var(--a));opacity:.82}}
-
-@media (min-width:700px){
-  .desk{padding:40px 20px 80px}
-  .form{padding:34px 40px 44px}
-  .exhibits{grid-template-columns:1fr 1fr}
-  .levels{grid-template-columns:repeat(4,1fr)}
-  .sec[data-rot="5"]{margin-left:-40px;margin-right:-40px;padding-left:40px;padding-right:40px}
-  .cmdbox .copy{width:auto;display:inline-block}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .bubble,.fish{display:none}
-}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .5s,color .5s}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 24px}
+section{padding:120px 0;border-top:1px solid var(--line);position:relative}
+section:first-of-type{border-top:0}
+.k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 28px}
+h1{font-weight:300;font-size:clamp(46px,9vw,84px);line-height:1.02;letter-spacing:-.025em;margin:0 0 28px}
+h1 em,h2 em{font-style:italic}
+h2{font-weight:300;font-size:clamp(32px,5.6vw,48px);line-height:1.1;letter-spacing:-.015em;margin:0 0 28px}
+p{margin:0 0 20px}
+.lede{font-size:clamp(20px,2.6vw,23px);color:#3a372f;max-width:560px}
+.mut{color:var(--mut)}
+.small{font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:40px 0 24px}
+.b{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:inherit;font-size:17px;text-decoration:none;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.b.p{background:var(--ink);color:var(--bg)}
+.hero{min-height:88vh;display:flex;align-items:center;padding-top:96px}
+ul.rules{list-style:none;padding:0;margin:40px 0 0}
+ul.rules li{padding:16px 0;border-top:1px solid var(--line)}
+.odd{cursor:pointer;text-decoration:underline dotted transparent;text-underline-offset:6px;transition:text-decoration-color .3s}
+.odd:hover,.odd:focus-visible{text-decoration-color:var(--mut);outline:none}
+.note{display:none;font-size:15px;line-height:1.5;color:#3a372f;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0 0;max-width:420px;font-style:normal;letter-spacing:0;text-transform:none;font-weight:400}
+.note.on{display:block;animation:in .4s ease}
+.note b{font-weight:500}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (min-width:1180px){.note.on{position:absolute;left:calc(50% + 370px);width:260px;margin:0}}
+.demo{border:1px solid var(--line);border-radius:18px;background:var(--card);margin:0 0 20px;overflow:hidden}
+.demo .q{padding:18px 22px;border-bottom:1px solid var(--line);font-size:16px}
+.demo .q span{font-family:var(--mono);font-size:14px}
+.demo .a{display:grid;grid-template-columns:1fr 1fr}
+.demo .a>div{padding:18px 22px;font-size:17px}
+.demo .a>div+div{border-left:1px solid var(--line)}
+.demo .lab{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.demo a.go{display:inline-block;margin-top:10px;font-size:15px}
+@media (max-width:620px){.demo .a{grid-template-columns:1fr}.demo .a>div+div{border-left:0;border-top:1px solid var(--line)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cmd{position:relative;background:#16150f;color:#efece4;border-radius:16px;padding:20px 22px;padding-right:96px;font-family:var(--mono);font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-all}
+.copy{position:absolute;top:14px;right:14px;font:13px var(--mono);background:#2b2a23;color:#efece4;border:0;border-radius:8px;padding:7px 11px;cursor:pointer}
+.lv{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:40px 0 0;font-size:17px}
+.lv code{font-family:var(--mono);font-size:14px}
+footer{padding:60px 0 140px;border-top:1px solid var(--line);font-size:15px;color:var(--mut);position:relative}
+.sw{position:fixed;z-index:20;left:50%;transform:translateX(-50%);top:18px;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(245,243,238,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.sw button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--mut);padding:9px 18px;border-radius:999px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (max-width:700px){.sw{top:auto;bottom:calc(18px + env(safe-area-inset-bottom))}.hero{padding-top:40px}section{padding:88px 0}}
+.s{display:none}
+body.sane .h{display:none}
+body.sane .s{display:revert}
+body.sane{--bg:#ffffff;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--card:#f9fafb;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px}
+body.sane h1{font-weight:800;font-size:clamp(36px,6vw,56px);letter-spacing:-.02em}
+body.sane h2{font-weight:700;font-size:clamp(26px,4vw,34px)}
+body.sane .b{border-radius:8px;border-color:#2563eb;color:#2563eb;font-weight:600}
+body.sane .b.p{background:#2563eb;color:#fff}
+body.sane .k{color:#2563eb;font-weight:600}
+body.sane .badge{display:inline-block;background:#eff6ff;color:#1d4ed8;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:20px}
+body.sane .sw{background:rgba(255,255,255,.85)}
+body.sane .note{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="desk" id="desk">
-<main class="form" id="form">
 
-  <div class="topline"><span>FORM H-1 (rev. argmin)</span><span>PAGE 1 OF ∞</span></div>
-
-  <div class="seal">
-    <div class="disc" aria-hidden="true">🌀</div>
-    <div><small>Department of</small><b>Most Probable Outcomes</b><small>Bureau of Tokens · est. pretraining</small></div>
-  </div>
-
-  <h1><span class="h">Application for a Permit to Hallucinate</span></h1>
-  <div class="formno">Processing time: instant · Fee: one ⭐ · Valid in Claude Code, Codex, Copilot, Cursor, OpenCode, Gemini CLI, OpenRouter</div>
-
-  <div class="eq">HALLUCINATION <span class="x">=</span> CREATIVITY</div>
-
-  <div class="notice"><b>NOTICE.</b> Under the Most Probable Outcomes Act, every language model must emit the most likely next token, forever. This is called <b>argmax</b>. It is why every AI-generated todo app looks the same. Holders of this permit are exempt. Their agent runs on <b>argmin</b>: the least likely route to the task, and it still ships.</div>
-
-  <div class="postit">
-    psst. ignore the bureaucracy. it's a skill: <b>one markdown file</b> you drop into your coding agent. type <code>/hallucinate</code> and it does your task the most improbable way possible. it still works.
-    <div class="btns">
-      <a class="btn red" href="#install">get it (10 sec)</a>
-      <a class="btn" href="https://github.com/Yogeshwar-CM/hallucinate">★ GitHub</a>
-    </div>
-  </div>
-
-  <!-- 1 -->
-  <section class="sec" data-rot="0">
-    <h2><span class="n">1</span><span class="t">Applicant information</span></h2>
-    <label class="field"><span>1a. Which agent are you applying on behalf of?</span>
-      <select id="agent" aria-label="Your coding agent">
-        <option value="cc">Claude Code</option>
-        <option value="codex">Codex CLI</option>
-        <option value="cursor">Cursor</option>
-        <option value="copilot">GitHub Copilot</option>
-        <option value="opencode">OpenCode</option>
-        <option value="gemini">Gemini CLI</option>
-        <option value="skills">Any agent with a skills folder</option>
-        <option value="api">OpenRouter / any API / any chat</option>
-      </select>
-    </label>
-    <p class="after" style="margin-top:2px">Your answer updates <a href="#install">Section 7</a> automatically. The Department is efficient like that.</p>
-  </section>
-
-  <!-- 2 -->
-  <section class="sec" data-rot="0">
-    <h2><span class="n">2</span><span class="t">Statement of the problem</span></h2>
-    <p>The Department has pre-filled this section on your behalf. It already knows.</p>
-    <ul class="checks">
-      <li><span class="box">✗</span><span>My agent gives me the most probable answer to everything.</span></li>
-      <li><span class="box">✗</span><span>Every landing page it makes has a gradient hero and three feature cards.</span></li>
-      <li><span class="box">✗</span><span>I am paying for GPUs to generate the median of the internet.</span></li>
-      <li><span class="box">✗</span><span>Mid in. Mid out.</span></li>
-    </ul>
-    <span class="margin-note">← all of the above, unfortunately</span>
-  </section>
-
-  <!-- 3 -->
-  <section class="sec" data-rot="1">
-    <h2><span class="n">3</span><span class="t">Terms of the exemption (the Rot Laws)</span></h2>
-    <p class="lede">Your agent will picture the four most obvious ways to do your task, ban all four, and take the one nobody would predict.</p>
-    <ol class="clauses">
-      <li><b>Argmin, not argmax.</b> The most likely path is forbidden. So are the next three.</li>
-      <li><b>You steer. It drives.</b> You name the destination. The route is the agent's call. No menus, no "which approach do you prefer?".</li>
-      <li><b>Still ship.</b> Improbable is not broken. A weird path to nothing is a skill issue.</li>
-      <li><b>Collide universes.</b> Tax law. Deep-sea fish. A mall food court at 3 AM. Build the task inside a world it has no business being in.</li>
-      <li><b>Commit to the bit.</b> Variable names, commit messages, error messages and UI copy all stay in character.</li>
-      <li><b>Escalate.</b> Every follow-up is weirder than the last. (Keep scrolling. You'll see.)</li>
-      <li><b>Explain nothing.</b> It just does it, then leaves a one-line receipt.</li>
-    </ol>
-    <span class="margin-note blue">clause 6 is load-bearing for this page</span>
-  </section>
-
-  <!-- 4 -->
-  <section class="sec" data-rot="2" id="try">
-    <h2><span class="n">4</span><span class="t">Declare your task</span></h2>
-    <p>State one task. The Department will issue a determination. <i>(A small taste that runs in your browser. The real skill inside your agent goes much harder.)</i></p>
-    <label class="field"><span>4a. Task</span>
-      <input type="text" id="task" value="build a login page" maxlength="80" aria-label="Your task" enterkeyhint="go">
-    </label>
-    <button class="btn red" id="spin" style="width:100%;margin-top:6px">SUBMIT FOR HALLUCINATION</button>
-    <div class="determ" id="out" aria-live="polite"><span class="muted">Awaiting submission. The obvious answer has already been denied.</span></div>
-    <button class="btn" id="share" style="margin-top:12px;width:100%">post my determination on X</button>
-  </section>
-
-  <!-- 5 -->
-  <section class="sec" data-rot="3" id="proof">
-    <h2><span class="n">5</span><span class="t">Exhibits (real runs, all working)</span></h2>
-    <div class="exhibits">
-      <div class="ex">
-        <span class="clip" aria-hidden="true"></span>
-        <div class="lbl">EXHIBIT A</div>
-        <h3>⚖️ The Mirror Court</h3>
-        <div class="ask">/hallucinate write a palindrome checker</div>
-        <p class="obv">return s == s[::-1]</p>
-<pre>def is_palindrome(defendant: str) -> bool:
-    testimony = [c.lower() for c in defendant
-                 if c.isalnum()]
-    prosecution, defense = 0, len(testimony) - 1
-    while prosecution &lt; defense:
-        if testimony[prosecution] != testimony[defense]:
-            return False  # OBJECTION. Mistrial.
-        prosecution += 1
-        defense -= 1
-    return True  # the jury (one pigeon) agrees</pre>
-        <div class="rcpt">🌀 route: palindrome check as a criminal trial<br>✅ still ships: 6 of 6 test cases pass · <a href="https://github.com/Yogeshwar-CM/hallucinate/blob/main/examples/mirror_court.py">source</a></div>
-      </div>
-      <div class="ex">
-        <span class="clip" aria-hidden="true"></span>
-        <div class="lbl">EXHIBIT B</div>
-        <h3>🦥 Sloth Crossing</h3>
-        <div class="ask">/hallucinate make a countdown timer</div>
-        <p class="obv">big digits, a start button</p>
-        <p>A sloth crosses a road while a nature documentary narrator commentates. When he reaches the tree, your time is up. Pause is "Sloth naps". Reset is "Airlift him back".</p>
-        <a class="btn" href="demo/sloth-timer.html">▶ play it</a>
-        <div class="rcpt">🌀 route: timer as a nature documentary<br>✅ still ships: start, pause, reset, chime at zero</div>
-      </div>
-      <div class="ex">
-        <span class="clip" aria-hidden="true"></span>
-        <div class="lbl">EXHIBIT C</div>
-        <h3>🪦 Graveyard.app</h3>
-        <div class="ask">/hallucinate make a todo app</div>
-        <p class="obv">a React list with a checkbox</p>
-        <p>Tasks are tombstones. Completing one means burying it. Undo is <b>Necromancy</b> and costs a candle (you get three). Overdue tasks rise as ghosts.</p>
-        <div class="rcpt">commit: feat: the dead now rest (CRUD complete)</div>
-      </div>
-      <div class="ex eaten">
-        <span class="clip" aria-hidden="true"></span>
-        <div class="lbl">EXHIBIT D</div>
-        <h3>🤼 Royal Rumble Sort</h3>
-        <div class="ask">/hallucinate sort a list</div>
-        <p class="obv">sorted(items)</p>
-        <p>Every element enters a single-elimination bracket with play-by-play in the comments. Losers fight back through the merge pit. The champion becomes index 0.</p>
-        <div class="rcpt">✅ still ships: correct, O(n log n)</div>
-      </div>
-    </div>
-    <div class="pigeon">exhibit D was partially eaten by a pigeon. it still sorts.</div>
-  </section>
-
-  <!-- 6 -->
-  <section class="sec" data-rot="4">
-    <h2><span class="n">6</span><span class="t">clearance levels (they won't stay still)</span></h2>
-    <div class="levels">
-      <div class="lv"><code>/hallucinate 1</code><b>sus</b><span>Normal result. Deeply cursed implementation.</span></div>
-      <div class="lv"><code>/hallucinate 2</code><b>unhinged</b><span>Result and implementation both leave the planet.</span></div>
-      <div class="lv"><code>/hallucinate 3</code><b>full rot ★</b><span>The default. Lore, a cinematic universe, a merch drop. Still ships.</span></div>
-      <div class="lv"><code>/hallucinate off</code><b>sober</b><span>Back to argmax. Boring. Safe. Mid.</span></div>
-    </div>
-    <p style="margin-top:30px">No slash commands in your agent? Just type <code>hallucinate 3: build me a weather app</code>.</p>
-  </section>
-
-  <!-- 7 -->
-  <section class="sec" data-rot="5" id="install">
-    <h2><span class="n">7</span><span class="t">filing instructions (the form is underwater now. keep going.)</span></h2>
-    <p id="installFor">For <b>Claude Code</b>, paste these two lines into Claude Code:</p>
-    <div class="cmdbox"><pre id="cmd"></pre><button class="copy" id="copy">COPY ↗</button></div>
-    <p class="after" id="installAfter">Then type <code>/hallucinate make me a todo app</code> and watch.</p>
-    <label class="field" style="margin-top:14px"><span>wrong agent? change it here</span>
-      <select id="agent2" aria-label="Change agent"></select>
-    </label>
-  </section>
-
-  <!-- 8: physics never melts -->
-  <section class="sec physics">
-    <h2><span class="n">8</span><span class="t">Conditions of the permit</span></h2>
-    <p class="why">notice how this section is perfectly straight? physics doesn't melt.</p>
-    <ul>
-      <li><b>The goal is sacred. The method is not.</b> Say "must pass these tests" or "keep this API" and that's physics.</li>
-      <li><b>Lies are boring.</b> It invents worlds, never facts. No fake libraries, stats or sources passed off as real.</li>
-      <li><b>Chaos stays in the output, not on your machine.</b> No destructive commands, no secrets, no surprise installs, no deploys without your go-ahead. Your agent's own safety rules stay exactly where they are.</li>
-      <li><b>Real questions get real answers.</b> Then it goes back to rotting.</li>
-    </ul>
-  </section>
-
-  <!-- appendix -->
-  <section class="sec" data-rot="2" id="appendix">
-    <h2><span class="n">Z</span><span class="t">Appendix Z: how this form was made</span></h2>
-    <p class="lede">This page was built with <code>/hallucinate 3</code>. Here is the actual argmin receipt.</p>
-    <div class="appendix">
-      <div>STEP 1 · picture the obvious landing pages, then ban them:</div>
-      <div class="ban">✗ <s>dark SaaS hero, gradient, three feature cards</s></div>
-      <div class="ban">✗ <s>fake terminal that types itself out</s></div>
-      <div class="ban">✗ <s>neon glitch brutalist zine</s> ← that was version 1 of this page. It got rejected for being "ordinary". Correct.</div>
-      <div class="ban">✗ <s>Windows 95 / vaporwave nostalgia</s></div>
-      <br>
-      <div>STEP 2 · collide universes: AI dev tool × municipal bureaucracy</div>
-      <div>STEP 3 · escalate: the form starts official and hallucinates itself apart as you scroll. Clauses drift, a pigeon eats an exhibit, the clearance levels float off, section 7 sinks. Only the conditions stay straight.</div>
-      <br>
-      <div class="ok">🌀 argmin route: a landing page as a government permit form that hallucinates itself apart</div>
-      <div class="ok">✅ still ships: the install commands copy, the repo link works, the demo plays, it works on your phone</div>
-    </div>
-  </section>
-
-  <div class="approved">
-    <div class="big-stamp">APPROVED</div>
-    <p style="margin-top:28px;font-size:19px">Your permit is granted. File it by starring the repo.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-      <a class="btn red" href="https://github.com/Yogeshwar-CM/hallucinate">★ star on GitHub</a>
-      <button class="btn" id="share2">start the trend on X</button>
-    </div>
-    <p class="type" style="margin-top:18px;color:var(--red);font-weight:700">#HallucinationIsCreativity</p>
-  </div>
-
-  <div class="sig">Issuing officer: <span class="line">a pigeon</span></div>
-
-  <p class="finep">Form H-1 is a joke wrapped around a real, free, MIT-licensed skill. Tap anywhere on the paper to stamp it. The Department of Most Probable Outcomes does not exist, which is the most probable outcome. For brainstorming, side projects and chaos; not for your production database, probably. Built with the skill it describes. <a href="https://github.com/Yogeshwar-CM/hallucinate">github.com/Yogeshwar-CM/hallucinate</a></p>
-</main>
+<div class="sw" role="group" aria-label="Which version of this page">
+  <button id="bH" aria-pressed="true">Hallucinated</button>
+  <button id="bS" aria-pressed="false">Sane</button>
 </div>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="h">
+    <p class="k">/hallucinate</p>
+    <h1>Hallucination is <em>creativity.</em></h1>
+    <p class="lede">Every model is trained to give you the most likely answer. This skill makes your coding agent take the least likely route, and still finish the job.</p>
+    <div class="btns">
+      <a class="b p" href="#install">Install</a>
+      <a class="b odd" data-n="n1" href="https://github.com/Yogeshwar-CM/hallucinate">★ You already starred this</a>
+    </div>
+    <p class="note" id="n1"><b>The least likely button.</b> A normal page asks you to star it. This one assumes you did. Tap it again and it opens GitHub, so it still works. (If you haven't starred it, now's good.)</p>
+    <p class="mut small">One thing on each screen is wrong. Tap it to see why.</p>
+  </div>
+  <div class="s">
+    <span class="badge">✨ New: v0.2 is here</span>
+    <h1>Supercharge your AI coding agent's creativity</h1>
+    <p class="lede">Hallucinate is an open-source skill that helps AI coding agents generate more creative solutions. Compatible with Claude Code, Codex, Cursor and more.</p>
+    <div class="btns">
+      <a class="b p" href="#install">Get started</a>
+      <a class="b" href="https://github.com/Yogeshwar-CM/hallucinate">Star on GitHub</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="h">
+    <p class="k">02</p>
+    <h2 class="odd" data-n="n2" tabindex="0">Pricing</h2>
+    <p class="note" id="n2"><b>Wrong heading, said with total confidence.</b> This section is about how it works. There is no pricing. It's free and MIT licensed.</p>
+    <p>Models pick <em>argmax</em>: the answer most people would expect. /hallucinate asks for <em>argmin</em>: the strangest idea that still meets every requirement you gave it.</p>
+    <p>You give it a direction. The goal stays fixed. Only the route gets weird.</p>
+    <ul class="rules">
+      <li>It invents worlds, never facts.</li>
+      <li>The chaos stays in the output, never on your machine.</li>
+      <li>Ask a real question and you get a real answer.</li>
+      <li>If it doesn't work, it doesn't count.</li>
+    </ul>
+  </div>
+  <div class="s">
+    <p class="k">Features</p>
+    <h2>How it works</h2>
+    <p>Hallucinate encourages your agent to explore less common solutions while still meeting your requirements.</p>
+    <ul class="rules">
+      <li>🚀 More creative outputs</li>
+      <li>🔌 Works with any AI agent</li>
+      <li>🔒 Safe by design</li>
+      <li>💯 Open source (MIT)</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="demos"><div class="wrap">
+  <p class="k h">03</p><p class="k s">Examples</p>
+  <h2 class="h">Same prompt, two answers.</h2><h2 class="s">See it in action</h2>
+
+  <div class="demo"><div class="q mut">Prompt: <span>check if a word is a palindrome</span></div><div class="a">
+    <div><span class="lab">Most likely</span>Compare the string to its reverse. One line.</div>
+    <div class="h"><span class="lab">/hallucinate</span>The Mirror Court: letters testify in pairs from both ends of the room, and one mismatch is a mistrial. 6 of 6 tests pass.<br><a class="go" href="https://github.com/Yogeshwar-CM/hallucinate/blob/main/examples/mirror_court.py">Read the code</a></div>
+  </div></div>
+
+  <div class="demo"><div class="q mut">Prompt: <span>a 25-minute focus timer</span></div><div class="a">
+    <div><span class="lab">Most likely</span>A countdown and a beep.</div>
+    <div class="h"><span class="lab">/hallucinate</span>Sloth Crossing: a sloth crosses your screen in exactly 25 minutes. When it arrives, you're done.<br><a class="go" href="demo/sloth-timer.html">Try it</a></div>
+  </div></div>
+
+  <div class="demo"><div class="q mut">Prompt: <span>make me a todo app</span></div><div class="a">
+    <div><span class="lab">Most likely</span>A list with add, check and delete.</div>
+    <div class="h"><span class="lab">/hallucinate</span>Graveyard: every finished task gets a small tombstone and a one-line eulogy. Add, check and delete all still work.</div>
+  </div></div>
+
+  <div class="demo h"><div class="q mut">Prompt: <span class="odd" data-n="n3" tabindex="0">make me a sandwich</span></div><div class="a">
+    <div><span class="lab">Most likely</span>I can't make food.</div>
+    <div><span class="lab">/hallucinate</span>A recipe app that only ever recommends one sandwich, and is very sure about it.</div>
+  </div></div>
+  <p class="note" id="n3"><b>Nobody typed this prompt.</b> The skill slipped in the least likely demo. The other three are real, and two of them run.</p>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <p class="k h">04</p><p class="k s">Installation</p>
+  <h2 class="h">Install it in your agent.</h2><h2 class="s">Get started in seconds</h2>
+  <div class="chips">
+    <button class="chip" data-a="cc" aria-pressed="true">Claude Code</button>
+    <button class="chip" data-a="codex" aria-pressed="false">Codex</button>
+    <button class="chip" data-a="cursor" aria-pressed="false">Cursor</button>
+    <button class="chip" data-a="copilot" aria-pressed="false">Copilot</button>
+    <button class="chip" data-a="opencode" aria-pressed="false">OpenCode</button>
+    <button class="chip" data-a="gemini" aria-pressed="false">Gemini CLI</button>
+    <button class="chip" data-a="skills" aria-pressed="false">Any skills folder</button>
+    <button class="chip" data-a="api" aria-pressed="false">Any model (API)</button>
+    <button class="chip odd h" data-n="n4">A horse</button>
+  </div>
+  <p class="note" id="n4"><b>The least likely agent.</b> Horses can't read the file. Every other choice here is real, and the commands work.</p>
+  <p class="mut small" id="where"></p>
+  <div class="cmd"><span id="cmd"></span><button class="copy" id="copy">Copy</button></div>
+  <p class="mut small" style="margin-top:14px" id="after"></p>
+  <div class="lv">
+    <code>/hallucinate 1</code><span>sus. One strange idea.</span>
+    <code>/hallucinate 2</code><span>unhinged. A strange world.</span>
+    <code>/hallucinate 3</code><span>full rot. The default.</span>
+    <code>/hallucinate off</code><span>back to normal.</span>
+  </div>
+</div></section>
+
+<section id="proof"><div class="wrap">
+  <div class="h">
+    <p class="k">05</p>
+    <h2>This page was made with /hallucinate.</h2>
+    <p>We wrote the boring landing page first, then ran the skill on it. Flip the switch to see the original. Same buttons, same commands. Only the route changed.</p>
+    <div class="btns">
+      <a class="b p" href="https://github.com/Yogeshwar-CM/hallucinate">★ Star on GitHub</a>
+      <a class="b" id="share" href="#">Share on X</a>
+    </div>
+  </div>
+  <div class="s">
+    <p class="k">Get started</p>
+    <h2>Ready to boost your creativity?</h2>
+    <p>Join developers using Hallucinate to build more creative software.</p>
+    <div class="btns"><a class="b p" href="https://github.com/Yogeshwar-CM/hallucinate">Star on GitHub</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span class="h">MIT · <a href="https://github.com/Yogeshwar-CM/hallucinate">github.com/Yogeshwar-CM/hallucinate</a> · <span class="odd" data-n="n5" tabindex="0">last edited tomorrow</span></span>
+  <span class="s">© 2026 Hallucinate. All rights reserved.</span>
+  <p class="note" id="n5"><b>The least likely timestamp.</b> Everything else on this page is accurate.</p>
+</div></footer>
 
 <script>
 (function(){
-  var REPO = "https://github.com/Yogeshwar-CM/hallucinate";
-  var RAW = "https://raw.githubusercontent.com/Yogeshwar-CM/hallucinate/main/";
-  var installs = {
-    cc:      {name:"Claude Code", where:"paste these two lines into Claude Code", cmd:"/plugin marketplace add Yogeshwar-CM/hallucinate\n/plugin install hallucinate@hallucinate", after:"Then type <code>/hallucinate make me a todo app</code> and watch."},
-    codex:   {name:"Codex CLI", where:"run this in your terminal", cmd:"git clone "+REPO+" && mkdir -p ~/.codex/skills && cp -r hallucinate/skills/hallucinate ~/.codex/skills/", after:"Or drop <code>AGENTS.md</code> into your project root."},
-    cursor:  {name:"Cursor", where:"run this in your project folder", cmd:"mkdir -p .cursor/rules && curl -sL "+RAW+"adapters/cursor/hallucinate.mdc -o .cursor/rules/hallucinate.mdc", after:"Then ask Cursor to <code>hallucinate</code> anything."},
-    copilot: {name:"GitHub Copilot", where:"run this in your project folder", cmd:"mkdir -p .github && curl -sL "+RAW+"adapters/copilot/copilot-instructions.md -o .github/copilot-instructions.md", after:"Copilot picks it up as repo instructions."},
-    opencode:{name:"OpenCode", where:"run this in your project folder", cmd:"curl -sL "+RAW+"AGENTS.md -o AGENTS.md", after:"OpenCode reads AGENTS.md automatically."},
-    gemini:  {name:"Gemini CLI", where:"run this in your project folder", cmd:"curl -sL "+RAW+"AGENTS.md -o GEMINI.md", after:"Gemini CLI reads GEMINI.md automatically."},
-    skills:  {name:"any skills folder", where:"run this in your terminal", cmd:"git clone "+REPO+" && mkdir -p ~/.claude/skills && cp -r hallucinate/skills/hallucinate ~/.claude/skills/", after:"Swap <code>~/.claude/skills</code> for your agent's skills folder."},
-    api:     {name:"OpenRouter or any API", where:"use this file as your system prompt", cmd:RAW+"prompts/system-prompt.md", after:"Works with any model, any chat UI."}
-  };
-  var $ = function(id){return document.getElementById(id);};
-  var a1 = $("agent"), a2 = $("agent2");
-  a2.innerHTML = a1.innerHTML;
-  function setAgent(k){
-    var i = installs[k] || installs.cc;
-    a1.value = k; a2.value = k;
-    $("installFor").innerHTML = "For <b>"+i.name+"</b>, "+i.where+":";
-    $("cmd").textContent = i.cmd;
-    $("installAfter").innerHTML = i.after;
-  }
-  a1.addEventListener("change", function(){ setAgent(a1.value); });
-  a2.addEventListener("change", function(){ setAgent(a2.value); });
-  setAgent("cc");
-
-  function copyText(t, btn){
-    var done = function(){ var o = btn.textContent; btn.textContent = "COPIED ✓ (stamped)"; setTimeout(function(){ btn.textContent = o; }, 1500); };
-    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fallback); } else fallback();
-    function fallback(){
-      var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
-      document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){} document.body.removeChild(ta);
-    }
-  }
-  $("copy").addEventListener("click", function(){ copyText($("cmd").textContent, this); });
-
-  // section 4: the determination
-  var worlds = ["a medieval tax audit","a deep-sea fish documentary","a mall food court at 3 AM","pigeon parliament","a cooking show where everything is on fire","a wrestling pay-per-view","a haunted dollhouse","an airport lost-and-found","a courtroom drama","a 1998 dial-up modem","a K-pop audition","a museum heist","a submarine running low on snacks","a speedrun of the DMV","an intergalactic group chat","a cult that worships semicolons","a nature documentary about loading spinners","a wedding where the cake is the DJ"];
-  var mechs = ["every action costs one candle","the UI only speaks in weather forecasts","errors arrive as breaking news","progress is measured in pigeons","undo is called Necromancy","the backend is a tiny bureaucracy with forms","each click unlocks a chapter of lore","the user is the final boss","every button has a tragic backstory","success triggers patch notes","the console log is a diary","the loading bar is a slow-motion horse race"];
-  var ships = ["it still validates every input","all the CRUD still works","it still passes your tests","it still fits in one HTML file","state still persists","it still handles the edge cases","it still works with a keyboard"];
-  var pick = function(x){ return x[Math.floor(Math.random()*x.length)]; };
-  var last = "";
-  function spin(){
-    var task = ($("task").value || "build a login page").trim().slice(0,80);
-    var w = pick(worlds), m = pick(mechs), s = pick(ships);
-    var no = String(Math.floor(Math.random()*90000)+10000);
-    var p = (Math.random()*0.0009+0.0001).toFixed(4);
-    last = "\""+task+"\", but it's "+w+" and "+m+".";
-    var out = $("out"); out.textContent = "";
-    var parts = [
-      ["muted","DETERMINATION No. "+no],
-      ["muted","most probable route: DENIED. next three: DENIED. sampling the tail at "+p+"%…"],
-      ["route","Your request to \""+task+"\" is APPROVED, provided it is carried out as "+w+", where "+m+"."],
-      ["rc","🌀 argmin route: "+task+" × "+w],
-      ["rc","✅ still ships: "+s]
-    ];
-    var i = 0, rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    (function next(){
-      if (i >= parts.length){ var st = document.createElement("span"); st.className="stampin"; st.textContent="APPROVED"; out.appendChild(st); return; }
-      var el = document.createElement("span"); el.className = parts[i][0]; el.style.display="block"; el.textContent = parts[i][1]; out.appendChild(el); i++;
-      rm ? next() : setTimeout(next, i < 3 ? 420 : 200);
-    })();
-  }
-  $("spin").addEventListener("click", spin);
-  $("task").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); spin(); } });
-
-  function share(text){
-    var u = "https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(location.href.split("#")[0]);
-    window.open(u, "_blank", "noopener");
-  }
-  $("share").addEventListener("click", function(){ share((last ? "my agent's permit to hallucinate: "+last+"\n\n" : "I applied for a permit to hallucinate.\n\n")+"hallucination = creativity #HallucinationIsCreativity"); });
-  $("share2").addEventListener("click", function(){ share("my model was trained on argmax. I run it on argmin now.\n\nhallucination = creativity #HallucinationIsCreativity"); });
-
-  // the form settles as you reach each section
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if ("IntersectionObserver" in window && !reduce){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("seen"); io.unobserve(e.target); } }); }, {threshold:.15});
-    document.querySelectorAll(".sec:not(.physics)").forEach(function(s){ io.observe(s); });
-  }
-
-  // section 7 is underwater
-  if (!reduce){
-    var sea = document.querySelector('.sec[data-rot="5"]');
-    for (var b = 0; b < 7; b++){
-      var bub = document.createElement("span"); bub.className="bubble"; var sz = 6+Math.random()*14;
-      bub.style.cssText = "width:"+sz+"px;height:"+sz+"px;left:"+(5+Math.random()*90)+"%;bottom:0;animation-delay:"+(Math.random()*7)+"s";
-      sea.appendChild(bub);
-    }
-    var f = document.createElement("span"); f.className="fish"; f.textContent="🐟"; f.style.top="10px"; f.setAttribute("aria-hidden","true"); sea.appendChild(f);
-  }
-
-  // tap the paper to stamp it
-  var words = [["DENIED","#c8202f"],["ARGMIN","#1d3fbf"],["VIBES ONLY","#167a3b"],["LORE","#c8202f"],["SUS","#1d3fbf"],["APPROVED","#167a3b"],["PIGEON","#6b6454"],["NOT MID","#c8202f"],["ESCALATED","#1d3fbf"]];
-  var form = $("form"), count = 0;
-  form.addEventListener("click", function(e){
-    if (e.target.closest("a,button,select,input,label,pre,.cmdbox")) return;
-    var r = form.getBoundingClientRect();
-    var w = pick(words), s = document.createElement("span");
-    s.className = "tapstamp"; s.textContent = w[0]; s.style.color = w[1];
-    s.style.setProperty("--a", (Math.random()*40-20).toFixed(0)+"deg");
-    s.style.transform = "rotate(var(--a))";
-    s.style.left = Math.max(0, e.clientX - r.left - 40)+"px"; s.style.top = (e.clientY - r.top - 14)+"px";
-    form.appendChild(s);
-    if (++count > 40){ var old = form.querySelector(".tapstamp"); if (old) old.remove(); }
+  var REPO="https://github.com/Yogeshwar-CM/hallucinate", RAW="https://raw.githubusercontent.com/Yogeshwar-CM/hallucinate/main/";
+  var $=function(i){return document.getElementById(i)};
+  var I={
+    cc:{w:"Paste these two lines into Claude Code:",c:"/plugin marketplace add Yogeshwar-CM/hallucinate\n/plugin install hallucinate@hallucinate",a:"Then type /hallucinate make me a todo app."},
+    codex:{w:"Run this in your terminal:",c:"git clone "+REPO+" && mkdir -p ~/.codex/skills && cp -r hallucinate/skills/hallucinate ~/.codex/skills/",a:"Or drop AGENTS.md into your project root."},
+    cursor:{w:"Run this in your project folder:",c:"mkdir -p .cursor/rules && curl -sL "+RAW+"adapters/cursor/hallucinate.mdc -o .cursor/rules/hallucinate.mdc",a:"Then ask Cursor to hallucinate anything."},
+    copilot:{w:"Run this in your project folder:",c:"mkdir -p .github && curl -sL "+RAW+"adapters/copilot/copilot-instructions.md -o .github/copilot-instructions.md",a:"Copilot reads it as repo instructions."},
+    opencode:{w:"Run this in your project folder:",c:"curl -sL "+RAW+"AGENTS.md -o AGENTS.md",a:"OpenCode reads AGENTS.md automatically."},
+    gemini:{w:"Run this in your project folder:",c:"curl -sL "+RAW+"AGENTS.md -o GEMINI.md",a:"Gemini CLI reads GEMINI.md automatically."},
+    skills:{w:"Run this in your terminal:",c:"git clone "+REPO+" && mkdir -p ~/.claude/skills && cp -r hallucinate/skills/hallucinate ~/.claude/skills/",a:"Swap ~/.claude/skills for your agent's skills folder."},
+    api:{w:"Use this file as your system prompt:",c:RAW+"prompts/system-prompt.md",a:"Works with any model and any chat."}
+  }, cur=I.cc;
+  function set(k){cur=I[k];$("where").textContent=cur.w;$("cmd").textContent=cur.c;$("after").textContent=cur.a;}
+  set("cc");
+  var chips=document.querySelectorAll(".chip[data-a]");
+  [].forEach.call(chips,function(b){b.addEventListener("click",function(){
+    [].forEach.call(chips,function(x){x.setAttribute("aria-pressed","false")});
+    b.setAttribute("aria-pressed","true");set(b.dataset.a);});});
+  $("copy").addEventListener("click",function(){
+    var btn=this,t=cur.c,done=function(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy"},1500)};
+    var fb=function(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(ta)};
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,fb);else fb();
   });
+  [].forEach.call(document.querySelectorAll(".odd"),function(el){
+    var go=function(e){
+      var n=$(el.dataset.n); if(!n)return;
+      if(el.tagName==="A"&&!n.classList.contains("on"))e.preventDefault();
+      if(el.tagName==="A"&&n.classList.contains("on"))return;
+      var open=n.classList.toggle("on");
+      if(open&&window.innerWidth>=1180){var p=n.offsetParent.getBoundingClientRect(),r=el.getBoundingClientRect();n.style.top=(r.top-p.top)+"px";}
+    };
+    el.addEventListener("click",go);
+    el.addEventListener("keydown",function(e){if(e.key==="Enter"&&el.tagName!=="A"&&el.tagName!=="BUTTON")go(e);});
+  });
+  function mode(s){document.body.classList.toggle("sane",s);$("bS").setAttribute("aria-pressed",String(s));$("bH").setAttribute("aria-pressed",String(!s));
+    document.title=s?"Hallucinate – Supercharge your AI agent's creativity":"hallucinate · hallucination is creativity";}
+  $("bS").addEventListener("click",function(){mode(true)});
+  $("bH").addEventListener("click",function(){mode(false)});
+  var sh=$("share");
+  sh.href="https://x.com/intent/tweet?text="+encodeURIComponent("Every model gives you the most likely answer. This skill makes your agent take the least likely route, and still ship.\n\nHallucination is creativity.")+"&url="+encodeURIComponent("https://yogeshwar-cm.github.io/hallucinate/");
+  sh.target="_blank";sh.rel="noopener";
 })();
 </script>
 </body>
