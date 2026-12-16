@@ -1,0 +1,11 @@
+{
+  "name": "hallucinate",
+  "owner": { "name": "Yogeshwar" },
+  "plugins": [
+    {
+      "name": "hallucinate",
+      "source": "./",
+      "description": "Hallucination = creativity. Fever-dream brainstorming for your coding agent."
+    }
+  ]
+}

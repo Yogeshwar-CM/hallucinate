@@ -1,0 +1,7 @@
+{
+  "name": "hallucinate",
+  "description": "Hallucination = creativity. A skill that makes your agent brainstorm like a fever dream.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": ["skill", "creativity", "brainstorm", "brain-rot", "vibe-coding"]
+}
