@@ -98,7 +98,7 @@ ol.clauses li:nth-child(7){transform:rotate(-2.4deg) scale(.98)}
 ol.clauses li:nth-child(7) b{font-family:var(--hand)}
 
 /* determination letter */
-.determ{margin-top:12px;border:2px dashed var(--red);padding:14px;background:#fff9e8;min-height:120px;position:relative;font-size:16px}
+.determ{margin-top:12px;border:2px dashed var(--red);padding:14px 14px 52px;background:#fff9e8;min-height:120px;position:relative;font-size:16px}
 .determ .muted{color:var(--faint);font-family:var(--type);font-size:14px}
 .determ .route{font:700 clamp(18px,4.8vw,22px)/1.25 var(--serif);display:block;margin:8px 0}
 .determ .rc{font:13px/1.5 var(--type);display:block}
@@ -133,7 +133,7 @@ ol.clauses li:nth-child(7) b{font-family:var(--hand)}
 .lv:nth-child(4){transform:rotate(7deg) translateY(16px);opacity:.75}
 
 /* filing instructions */
-.cmdbox{position:relative;margin-top:10px;background:#1d1a14;color:#f7f1df;padding:14px 12px 12px;font:14px/1.5 var(--type);border-radius:2px}
+.cmdbox{position:relative;z-index:2;margin-top:10px;background:#1d1a14;color:#f7f1df;padding:14px 12px 12px;font:14px/1.5 var(--type);border-radius:2px}
 .cmdbox pre{margin:0;white-space:pre-wrap;word-break:break-all}
 .cmdbox .copy{display:block;margin-top:12px;width:100%;background:var(--hi);color:var(--ink);border:0;font:700 15px var(--type);padding:12px}
 .after{font-size:15px;margin:8px 0 0}
@@ -498,7 +498,7 @@ ol.clauses li:nth-child(7) b{font-family:var(--hand)}
       bub.style.cssText = "width:"+sz+"px;height:"+sz+"px;left:"+(5+Math.random()*90)+"%;bottom:0;animation-delay:"+(Math.random()*7)+"s";
       sea.appendChild(bub);
     }
-    var f = document.createElement("span"); f.className="fish"; f.textContent="🐟"; f.style.top="34%"; f.setAttribute("aria-hidden","true"); sea.appendChild(f);
+    var f = document.createElement("span"); f.className="fish"; f.textContent="🐟"; f.style.top="10px"; f.setAttribute("aria-hidden","true"); sea.appendChild(f);
   }
 
   // tap the paper to stamp it
