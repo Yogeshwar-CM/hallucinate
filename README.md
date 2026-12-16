@@ -11,6 +11,8 @@ We wrote one markdown file that makes yours do it **on purpose**.
 
 `/hallucinate` → your agent takes the **least likely** path to your task. And still ships it.
 
+**[🌀 yogeshwar-cm.github.io/hallucinate](https://yogeshwar-cm.github.io/hallucinate/)**
+
 Claude Code · Codex · Copilot · Cursor · OpenCode · Gemini CLI · OpenRouter · anything with a system prompt
 
 </div>
