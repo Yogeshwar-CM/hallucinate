@@ -38,7 +38,7 @@ ul.rules{list-style:none;padding:0;margin:40px 0 0}
 ul.rules li{padding:16px 0;border-top:1px solid var(--line)}
 .odd{cursor:pointer;text-decoration:underline dotted transparent;text-underline-offset:6px;transition:text-decoration-color .3s}
 .odd:hover,.odd:focus-visible{text-decoration-color:var(--mut);outline:none}
-.note{display:none;font-size:15px;line-height:1.5;color:#3a372f;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0 0;max-width:420px;font-style:normal;letter-spacing:0;text-transform:none;font-weight:400}
+.note{display:none;font-size:15px;line-height:1.5;color:#3a372f;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0 20px;max-width:420px;font-style:normal;letter-spacing:0;text-transform:none;font-weight:400}
 .note.on{display:block;animation:in .4s ease}
 .note b{font-weight:500}
 @keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -76,6 +76,7 @@ body.sane .k{color:#2563eb;font-weight:600}
 body.sane .badge{display:inline-block;background:#eff6ff;color:#1d4ed8;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:20px}
 body.sane .sw{background:rgba(255,255,255,.85)}
 body.sane .note{display:none!important}
+body.sane .demo .a{grid-template-columns:1fr}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
