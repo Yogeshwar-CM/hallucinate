@@ -17,4 +17,4 @@ One-liner for the skills folder:
 git clone https://github.com/Yogeshwar-CM/hallucinate && cp -r hallucinate/skills/hallucinate ~/.claude/skills/
 ```
 
-Then say: **"hallucinate 3: a game I can build this weekend"**.
+Then say: **"/hallucinate make me a todo app"** and watch.

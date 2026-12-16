@@ -5,7 +5,7 @@
     {
       "name": "hallucinate",
       "source": "./",
-      "description": "Hallucination = creativity. Fever-dream brainstorming for your coding agent."
+      "description": "Hallucination = creativity. Argmin mode for your coding agent."
     }
   ]
 }

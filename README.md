@@ -2,51 +2,78 @@
 
 # 🌀 hallucinate
 
-### Hallucination = creativity.
+## HALLUCINATION = CREATIVITY
 
-**Every AI lab is spending billions to stop models from hallucinating.<br>We built a skill that makes yours do it on purpose.**
+**Your model was trained on argmax.<br>This skill runs it on argmin.**
 
-One `SKILL.md`. Works with Claude Code, Codex, Copilot, Cursor, OpenCode, Gemini CLI, OpenRouter and anything that reads a system prompt.
+Every AI lab is burning billions to stop models from hallucinating.<br>
+We wrote one markdown file that makes yours do it **on purpose**.
+
+`/hallucinate` → your agent takes the **least likely** path to your task. And still ships it.
+
+Claude Code · Codex · Copilot · Cursor · OpenCode · Gemini CLI · OpenRouter · anything with a system prompt
 
 </div>
 
 ---
 
-## Why
+## the problem
 
-Your agent was trained to give the safest, most average answer. Great for tax code. Terrible for ideas.
+An LLM is a machine for producing **the most probable next token**. That's it. That's the whole trick.
 
-The best ideas sound wrong at first. A Roblox game built live on stream by swarms of agents sounded wrong too, until the clips were everywhere.
+So every agent on earth gives you the same todo app. The same landing page. The same `utils.py`. The same "Great question!". You're paying for GPUs to generate the median of the internet.
 
-**hallucinate** flips the switch: your agent stops predicting the obvious and starts dreaming. Then it lands the plane with a short **Sober take**, so you keep the one idea that actually ships.
+**Mid in, mid out.**
 
-## Before / after
+## the fix
 
-**Prompt:** "give me a roguelike idea"
+`hallucinate` flips the sampling brain from **argmax to argmin**.
 
-**Normal agent:**
-> A dungeon crawler with procedurally generated rooms, permadeath and upgradeable weapons.
+Your agent pictures the four most obvious ways to do your task, bans all of them, and takes the route nobody would predict. Then it **ships anyway**.
 
-**With `/hallucinate 2`:**
-> 1. **Tax Season** — every room is an audit; the final boss is your own receipts.
-> 2. **Pigeon Parliament** — you are a pigeon senator; the bread lobby is undefeated.
-> 3. **Escalator Infinity** — an endless mall escalator; every floor is a different decade's food court.
-> 4. **The Microwave Knows** — 60-second runs timed to a microwave that has opinions.
+- 🧭 **You steer. It drives.** You give the destination. The route is the agent's call: the architecture, the names, the metaphor, the vibe. It doesn't ask. It doesn't offer a menu. It has creative free will now.
+- 🚢 **Still ships.** Improbable ≠ broken. The app runs. The bug is fixed. The test passes. It just got there through a portal.
+- 🎭 **Commits to the bit.** Variable names, commit messages, error messages, UI copy: all in character. Lore included at no extra cost.
+- 📈 **Escalates.** Every follow-up is weirder than the last. Ask for a change and it takes it somewhere you didn't see coming.
+
+## proof
+
+### "make a todo app"
+
+**Every other agent:**
+> A React list. A checkbox. A delete button. 🥱
+
+**`/hallucinate`:**
+> **Graveyard.app.** Each task is a tombstone with an epitaph. Completing it means **burying** it. Undo is a button called **Necromancy** that costs one candle (you get three). Overdue tasks rise as ghosts and drift across the screen until you deal with them.
 >
-> 🧊 **Sober take:** *The Microwave Knows*: 60-second runs plus a narrator with opinions is a tight, streamable loop.
+> `feat: the dead now rest (CRUD complete)`
+>
+> 🌀 argmin route: todo app as a cemetery management sim<br>
+> ✅ still ships: add, complete, undo and delete all work, saved in localStorage
 
-## Levels
+### "write a function that sorts a list"
 
-| Command | Level | Vibe |
+**Every other agent:**
+> `return sorted(items)` 🥱
+
+**`/hallucinate`:**
+> **Royal Rumble Sort.** Every element enters a single-elimination tournament bracket with live play-by-play commentary in the comments. Losers drop into a merge pit and fight their way back in order. The champion is crowned index 0.
+>
+> 🌀 argmin route: merge sort as a wrestling pay-per-view<br>
+> ✅ still ships: correct, O(n log n), passes your tests
+
+## levels
+
+| Say | Level | What happens |
 |---|---|---|
-| `/hallucinate 1` | daydream | Weird but pitchable |
-| `/hallucinate 2` | fever | Ideas collide mid-sentence (default) |
-| `/hallucinate 3` | full rot | Peak brain rot. Lore nobody asked for. Merch included. |
-| `/hallucinate off` | sober | Back to normal |
+| `/hallucinate 1` | **sus** | Normal result, deeply cursed implementation |
+| `/hallucinate 2` | **unhinged** | Result and implementation both leave the planet |
+| `/hallucinate 3` | **full rot** *(default)* | Lore, a cinematic universe, a merch drop. Still ships. |
+| `/hallucinate off` | **sober** | Back to argmax. Boring. Safe. Mid. |
 
-No slash commands in your agent? Just say "hallucinate 3: …".
+No slash commands in your agent? Just type "hallucinate 3: build me a weather app".
 
-## Install
+## install (10 seconds)
 
 **Claude Code**
 ```
@@ -54,46 +81,57 @@ No slash commands in your agent? Just say "hallucinate 3: …".
 /plugin install hallucinate@hallucinate
 ```
 
-**Everything else** (Codex, Copilot, Cursor, OpenCode, Gemini CLI, OpenRouter): see [INSTALL.md](INSTALL.md). It's one file copy.
+**Any skills folder**
+```bash
+git clone https://github.com/Yogeshwar-CM/hallucinate && cp -r hallucinate/skills/hallucinate ~/.claude/skills/
+```
 
-## Use it for
+**Codex, Copilot, Cursor, OpenCode, Gemini CLI, OpenRouter:** one file copy each. See [INSTALL.md](INSTALL.md).
 
-- Game ideas, mechanics and lore
-- Startup, product and feature names
-- Plots, characters, reels, ad concepts
-- Getting unstuck when every idea feels mid
+## things people will build with this
 
-## Don't use it for
+- A game where the main character is the loading screen
+- A portfolio site that's a crime scene and your projects are the evidence
+- A CLI that only accepts commands if you say please, and logs your politeness score
+- An API whose error messages are a slowly unfolding love story
+- Your next stream title
 
-- Facts, research, medical, legal or money questions
-- Production code you plan to ship without reading
+## the physics
 
-## Is this safe?
+Argmin breaks every rule except physics. Even chaos has physics.
 
-Yes. It's a brainstorming persona, not a jailbreak.
+- **The goal is sacred. The method is not.** Say "it has to pass these tests" or "keep this API" and that's physics. Everything else is fair game.
+- **Lies are boring.** It invents worlds, not facts. No fake libraries, fake stats or fake sources passed off as real. Fake imports break builds, and a broken build isn't a vibe.
+- **Chaos lives in the output, not on your machine.** No destructive commands, no touching your secrets, no surprise installs, no deploying without your go-ahead. Your agent's own safety rules stay exactly where they are.
+- **Real questions get real answers.** Ask it something that matters and it answers straight, then goes back to rotting.
 
-- **It hallucinates ideas, never facts.** Invented things stay inside the bit. It won't pass off a fake library, stat or quote as real, and it answers real questions straight.
-- **Weird ideas, normal safety.** Code from this mode is a toy prototype. No destructive commands, no secrets, no surprise installs.
-- It doesn't touch your model's weights or safety rules. It changes how the agent brainstorms, nothing else.
+## faq
 
-## FAQ
+**Will it break my repo?**<br>
+No. It's one markdown file. `/hallucinate off` and you're back to argmax.
 
-**Will it break my codebase?** No. It's a prompt. Turn it off with `/hallucinate off`.
+**Should I use this in production?**<br>
+Should you? No. Will you? Probably. Tag us.
 
-**Does it actually make the model better?** It makes it braver. Whether brave is better is between you and the microwave.
+**Is this a jailbreak?**<br>
+No. Jailbreaks are argmax. Every one of them is the same prompt. This is way weirder than that.
 
-**Can I add my own levels?** Yes. Edit `skills/hallucinate/SKILL.md` and open a PR with your best level 4.
+**Does it actually make the model smarter?**<br>
+It makes it braver. Whether braver is smarter is between you and your Royal Rumble Sort.
 
-## Contributing
+**Can I make it worse?**<br>
+Please do. PR your own Rot Law, your own level 4, or your most cursed output into `examples/`.
 
-PRs welcome: new levels, new formats, adapters for more agents, and your funniest outputs in `examples/`.
+## contributing
 
-## License
+Post your most cursed `/hallucinate` output. Best ones go in [`examples/`](examples/).
 
-MIT
+## license
+
+MIT. Hallucinate responsibly. Or don't. Actually do.
 
 <div align="center">
 
-**If your agent made you say "what" out loud, leave a ⭐.**
+### if your agent just made you say "WHAT" out loud, you owe it a ⭐
 
 </div>

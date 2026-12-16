@@ -1,7 +1,7 @@
 {
   "name": "hallucinate",
-  "description": "Hallucination = creativity. A skill that makes your agent brainstorm like a fever dream.",
-  "version": "0.1.0",
+  "description": "Hallucination = creativity. Runs your agent on argmin: the most improbable route to the task, and it still ships.",
+  "version": "0.2.0",
   "license": "MIT",
   "keywords": ["skill", "creativity", "brainstorm", "brain-rot", "vibe-coding"]
 }
